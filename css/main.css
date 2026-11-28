@@ -625,6 +625,44 @@ p {
   }
 }
 
+/* First paint of the landing. Same blur-fade as the work grid, before scroll or the lamp pull. */
+html.landing-reveal .lamp-hero__stage,
+html.landing-reveal .portfolio-page > .case-topbar {
+  opacity: 0;
+  filter: blur(22px);
+  translate: 0 1.15rem;
+}
+
+html.landing-reveal.is-landed .lamp-hero__stage,
+html.landing-reveal.is-landed .portfolio-page > .case-topbar {
+  opacity: 1;
+  filter: none;
+  translate: none;
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.65, 0.2, 1),
+    filter 1.05s cubic-bezier(0.25, 0.45, 0.2, 1),
+    translate 0.9s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+
+html.landing-reveal.is-landed .portfolio-page > .case-topbar {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s cubic-bezier(0.2, 0.65, 0.2, 1),
+    filter 1.05s cubic-bezier(0.25, 0.45, 0.2, 1),
+    translate 0.9s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.landing-reveal .lamp-hero__stage,
+  html.landing-reveal .portfolio-page > .case-topbar,
+  html.landing-reveal.is-landed .lamp-hero__stage,
+  html.landing-reveal.is-landed .portfolio-page > .case-topbar {
+    opacity: 1;
+    filter: none;
+    translate: none;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Traveling edge glow (email pill, work cards, …)
    -------------------------------------------------------------------------- */
