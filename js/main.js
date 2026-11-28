@@ -1487,6 +1487,40 @@
       });
   }
 
+  /* Home landing — blur-fade the first view on arrival, before scroll or the lamp pull. */
+  if (document.documentElement.classList.contains("landing-reveal")) {
+    const landingReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const landingRoot = document.documentElement;
+    if (landingReduced) {
+      landingRoot.classList.remove("landing-reveal");
+    } else {
+      const stage = document.querySelector(".lamp-hero__stage");
+      let settled = false;
+      const settle = () => {
+        if (settled) return;
+        settled = true;
+        landingRoot.classList.remove("landing-reveal", "is-landed");
+      };
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          landingRoot.classList.add("is-landed");
+          if (!stage) {
+            window.setTimeout(settle, 1100);
+            return;
+          }
+          const onEnd = (event) => {
+            if (event.target !== stage || event.propertyName !== "filter") return;
+            stage.removeEventListener("transitionend", onEnd);
+            settle();
+          };
+          stage.addEventListener("transitionend", onEnd);
+          window.setTimeout(settle, 1600);
+        });
+      });
+    }
+  }
+
   /* Home lamp hero — first scroll lights the room; the pull chain owns the reset. */
   const lampHero = document.querySelector(".lamp-hero");
   const lampPull = document.getElementById("lamp-pull");
