@@ -33,6 +33,9 @@
   --text-tertiary-size: 16px; /* tertiary / body */
   --text-tertiary-weight: 500; /* tertiary / body weight */
   --text-tertiary-color: #A89E9D; /* tertiary / body */
+  --text-quaternary-size: 12px; /* quaternary / label */
+  --text-quaternary-weight: 500; /* quaternary / label weight */
+  --text-quaternary-color: var(--text-tertiary-color); /* quaternary / label */
 
   --case-content-max: 55rem;
   --case-sidebar-width: 10.5625rem;
@@ -3350,6 +3353,9 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   --case-tertiary-size: var(--text-tertiary-size);
   --case-tertiary-weight: var(--text-tertiary-weight);
   --case-tertiary-color: var(--text-tertiary-color);
+  --case-quaternary-size: var(--text-quaternary-size);
+  --case-quaternary-weight: var(--text-quaternary-weight);
+  --case-quaternary-color: var(--text-quaternary-color);
   font-family: var(--font-sans);
   background: var(--case-bg);
   color: #A89E9D;
@@ -13070,6 +13076,8 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is
   --case-secondary-size: var(--text-secondary-size);
   --case-tertiary-size: var(--text-tertiary-size);
   --case-tertiary-weight: var(--text-tertiary-weight);
+  --case-quaternary-size: var(--text-quaternary-size);
+  --case-quaternary-weight: var(--text-quaternary-weight);
   --case-section-gap: 180px;
   --case-subsection-gap: 120px;
   background: var(--case-bg);
