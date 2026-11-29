@@ -9264,6 +9264,11 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   line-height: var(--case-heading-leading, 1.12);
 }
 
+#process .case-subheading--large.case-subheading--tertiary-bold {
+  font-size: var(--case-tertiary-size, var(--text-tertiary-size));
+  font-weight: 700;
+}
+
 #research .case-section-heading + .case-subheading--large,
 #process .case-section-heading + .case-subheading--large,
 #solution .case-section-heading + .case-subheading--large {
