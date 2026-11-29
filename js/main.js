@@ -3,7 +3,8 @@
  */
 
 (function () {
-  /* Custom glow cursor — stable amber halo; white core fades in on interactive hover */
+  /* Custom glow cursor — stable amber halo; white core fades in on interactive hover.
+     A short light trail follows the rendered cursor and fades within a few moments. */
   const mountSiteCursor = () => {
     if (document.querySelector(".site-cursor")) return;
 
@@ -20,8 +21,176 @@
       cursor.setAttribute("aria-hidden", "true");
       cursor.innerHTML =
         '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span>';
+
+      const trailLifeMs = 180;
+      const trailLengthPx = 96;
+      const trailPoints = [];
+      let trailCssWidth = 0;
+      let trailCssHeight = 0;
+      let trailDpr = 1;
+      let trailPainted = false;
+      const trail = document.createElement("canvas");
+      trail.className = "site-cursor-trail";
+      trail.setAttribute("aria-hidden", "true");
+      const trailCtx = reducedMotion ? null : trail.getContext("2d", { alpha: true });
+
+      if (trailCtx) document.body.appendChild(trail);
       document.body.appendChild(cursor);
       document.documentElement.classList.add("has-site-cursor");
+
+      const resizeTrail = () => {
+        if (!trailCtx) return;
+        trailDpr = Math.min(window.devicePixelRatio || 1, 2);
+        trailCssWidth = window.innerWidth;
+        trailCssHeight = window.innerHeight;
+        trail.width = Math.max(1, Math.round(trailCssWidth * trailDpr));
+        trail.height = Math.max(1, Math.round(trailCssHeight * trailDpr));
+        trail.style.width = `${trailCssWidth}px`;
+        trail.style.height = `${trailCssHeight}px`;
+      };
+
+      const clearTrail = () => {
+        trailPoints.length = 0;
+        if (!trailCtx) return;
+        trailCtx.setTransform(1, 0, 0, 1, 0, 0);
+        trailCtx.clearRect(0, 0, trail.width, trail.height);
+        trailPainted = false;
+      };
+
+      const trailSpan = () => {
+        let total = 0;
+        for (let i = 1; i < trailPoints.length; i++) {
+          total += Math.hypot(
+            trailPoints[i].x - trailPoints[i - 1].x,
+            trailPoints[i].y - trailPoints[i - 1].y
+          );
+        }
+        return total;
+      };
+
+      const trimTrail = () => {
+        let walked = 0;
+        for (let i = trailPoints.length - 1; i > 0; i--) {
+          const seg = Math.hypot(
+            trailPoints[i].x - trailPoints[i - 1].x,
+            trailPoints[i].y - trailPoints[i - 1].y
+          );
+          walked += seg;
+          if (walked < trailLengthPx) continue;
+          const over = walked - trailLengthPx;
+          const u = seg > 0 ? over / seg : 1;
+          const nx = trailPoints[i - 1].x + (trailPoints[i].x - trailPoints[i - 1].x) * u;
+          const ny = trailPoints[i - 1].y + (trailPoints[i].y - trailPoints[i - 1].y) * u;
+          trailPoints.splice(0, i, { x: nx, y: ny, t: trailPoints[i - 1].t });
+          break;
+        }
+      };
+
+      const updateTrail = (x, y, now) => {
+        const last = trailPoints[trailPoints.length - 1];
+        if (!last || Math.hypot(x - last.x, y - last.y) >= 0.75) {
+          trailPoints.push({ x, y, t: now });
+        }
+        const minT = now - trailLifeMs;
+        while (trailPoints.length && trailPoints[0].t < minT) trailPoints.shift();
+        trimTrail();
+      };
+
+      const sampleTrail = (count) => {
+        const total = trailSpan();
+        if (total < 1 || trailPoints.length < 2) return [];
+        const samples = [];
+        for (let s = 0; s < count; s++) {
+          const dist = (total * s) / (count - 1);
+          let walked = 0;
+          for (let i = 1; i < trailPoints.length; i++) {
+            const seg = Math.hypot(
+              trailPoints[i].x - trailPoints[i - 1].x,
+              trailPoints[i].y - trailPoints[i - 1].y
+            );
+            if (walked + seg < dist && i < trailPoints.length - 1) {
+              walked += seg;
+              continue;
+            }
+            const u = seg > 0 ? Math.max(0, Math.min(1, (dist - walked) / seg)) : 0;
+            samples.push({
+              x: trailPoints[i - 1].x + (trailPoints[i].x - trailPoints[i - 1].x) * u,
+              y: trailPoints[i - 1].y + (trailPoints[i].y - trailPoints[i - 1].y) * u,
+              t: s / (count - 1),
+            });
+            break;
+          }
+        }
+        return samples;
+      };
+
+      const drawTrail = () => {
+        if (!trailCtx) return;
+        const active = state.visible && trailSpan() >= 6;
+        if (!active) {
+          if (!trailPainted) return;
+          trailCtx.setTransform(1, 0, 0, 1, 0, 0);
+          trailCtx.clearRect(0, 0, trail.width, trail.height);
+          trailPainted = false;
+          return;
+        }
+
+        const samples = sampleTrail(22);
+        if (samples.length < 2) return;
+
+        trailCtx.setTransform(trailDpr, 0, 0, trailDpr, 0, 0);
+        trailCtx.clearRect(0, 0, trailCssWidth, trailCssHeight);
+        trailPainted = true;
+
+        const left = [];
+        const right = [];
+        for (let i = 0; i < samples.length; i++) {
+          const prev = samples[Math.max(0, i - 1)];
+          const next = samples[Math.min(samples.length - 1, i + 1)];
+          let dx = next.x - prev.x;
+          let dy = next.y - prev.y;
+          const mag = Math.hypot(dx, dy) || 1;
+          dx /= mag;
+          dy /= mag;
+          const half = 0.25 + Math.pow(samples[i].t, 0.72) * 3.1;
+          left.push({ x: samples[i].x - dy * half, y: samples[i].y + dx * half });
+          right.push({ x: samples[i].x + dy * half, y: samples[i].y - dx * half });
+        }
+
+        const tail = samples[0];
+        const head = samples[samples.length - 1];
+        const fill = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+        fill.addColorStop(0, "rgba(255, 186, 120, 0)");
+        fill.addColorStop(0.2, "rgba(255, 190, 124, 0.12)");
+        fill.addColorStop(0.66, "rgba(255, 204, 146, 0.4)");
+        fill.addColorStop(1, "rgba(255, 226, 190, 0.68)");
+
+        trailCtx.beginPath();
+        trailCtx.moveTo(left[0].x, left[0].y);
+        for (let i = 1; i < left.length; i++) trailCtx.lineTo(left[i].x, left[i].y);
+        for (let i = right.length - 1; i >= 0; i--) trailCtx.lineTo(right[i].x, right[i].y);
+        trailCtx.closePath();
+        trailCtx.fillStyle = fill;
+        trailCtx.shadowColor = "rgba(255, 168, 88, 0.5)";
+        trailCtx.shadowBlur = 8;
+        trailCtx.fill();
+        trailCtx.shadowBlur = 0;
+
+        const core = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+        core.addColorStop(0, "rgba(255, 232, 206, 0)");
+        core.addColorStop(0.42, "rgba(255, 228, 198, 0.28)");
+        core.addColorStop(1, "rgba(255, 250, 244, 0.92)");
+        trailCtx.beginPath();
+        trailCtx.moveTo(tail.x, tail.y);
+        for (let i = 1; i < samples.length; i++) trailCtx.lineTo(samples[i].x, samples[i].y);
+        trailCtx.strokeStyle = core;
+        trailCtx.lineWidth = 1.2;
+        trailCtx.lineCap = "round";
+        trailCtx.lineJoin = "round";
+        trailCtx.stroke();
+      };
+
+      resizeTrail();
 
       // Modal dialogs paint in the top layer, above this cursor, while the
       // native cursor stays hidden. Park the cursor inside the open painting
@@ -29,6 +198,7 @@
       const syncCursorLayer = () => {
         const openDialog = document.querySelector("dialog.canvas-plate-lightbox[open]");
         const parent = openDialog || document.body;
+        if (trailCtx && trail.parentElement !== parent) parent.appendChild(trail);
         if (cursor.parentElement !== parent) parent.appendChild(cursor);
       };
       const cursorLayerObserver = new MutationObserver(syncCursorLayer);
@@ -135,6 +305,10 @@
         state.x += (state.targetX - state.x) * ease;
         state.y += (state.targetY - state.y) * ease;
         placeCursor(state.x, state.y);
+        if (trailCtx) {
+          if (state.visible) updateTrail(state.x, state.y, performance.now());
+          drawTrail();
+        }
         state.raf = requestAnimationFrame(render);
       };
 
@@ -163,6 +337,7 @@
       const onPointerLeave = () => {
         setVisible(false);
         setHot(false, true);
+        clearTrail();
       };
 
       window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -170,6 +345,7 @@
       window.addEventListener("pointerdown", onPointerDown, { passive: true });
       document.documentElement.addEventListener("pointerleave", onPointerLeave, { passive: true });
       window.addEventListener("blur", onPointerLeave);
+      if (trailCtx) window.addEventListener("resize", resizeTrail);
 
       placeCursor(state.x, state.y);
       if (seedEvent) {
