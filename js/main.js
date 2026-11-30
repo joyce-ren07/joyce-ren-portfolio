@@ -4,7 +4,7 @@
 
 (function () {
   /* Custom glow cursor — stable amber halo; white core fades in on interactive hover.
-     A short light trail follows the rendered cursor and fades within a few moments. */
+     A thin light trail follows the rendered cursor and dissolves from the tail. */
   const mountSiteCursor = () => {
     if (document.querySelector(".site-cursor")) return;
 
@@ -22,8 +22,8 @@
       cursor.innerHTML =
         '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span>';
 
-      const trailLifeMs = 180;
-      const trailLengthPx = 96;
+      const trailLifeMs = 820;
+      const trailLengthPx = 128;
       const trailPoints = [];
       let trailCssWidth = 0;
       let trailCssHeight = 0;
@@ -117,6 +117,7 @@
               x: trailPoints[i - 1].x + (trailPoints[i].x - trailPoints[i - 1].x) * u,
               y: trailPoints[i - 1].y + (trailPoints[i].y - trailPoints[i - 1].y) * u,
               t: s / (count - 1),
+              born: trailPoints[i - 1].t + (trailPoints[i].t - trailPoints[i - 1].t) * u,
             });
             break;
           }
@@ -124,9 +125,23 @@
         return samples;
       };
 
-      const drawTrail = () => {
+      const clamp01 = (value) => Math.max(0, Math.min(1, value));
+
+      // Opacity eases in from the tail (t = 0) and drains with age, so the
+      // streak thins out from the end instead of being clipped while opaque.
+      const trailFade = (sample, now) => {
+        const along = Math.pow(clamp01(sample.t), 1.7);
+        const life = clamp01((now - sample.born) / trailLifeMs);
+        const remain = 1 - life;
+        const ageFade = remain * remain * (3 - 2 * remain);
+        return along * ageFade;
+      };
+
+      const drawTrail = (now) => {
         if (!trailCtx) return;
-        const active = state.visible && trailSpan() >= 6;
+        const samples = state.visible ? sampleTrail(40) : [];
+        const fades = samples.map((sample) => trailFade(sample, now));
+        const active = fades.some((fade) => fade >= 0.012);
         if (!active) {
           if (!trailPainted) return;
           trailCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -135,16 +150,11 @@
           return;
         }
 
-        const samples = sampleTrail(22);
-        if (samples.length < 2) return;
-
         trailCtx.setTransform(trailDpr, 0, 0, trailDpr, 0, 0);
         trailCtx.clearRect(0, 0, trailCssWidth, trailCssHeight);
         trailPainted = true;
 
-        const left = [];
-        const right = [];
-        for (let i = 0; i < samples.length; i++) {
+        const normals = samples.map((_, i) => {
           const prev = samples[Math.max(0, i - 1)];
           const next = samples[Math.min(samples.length - 1, i + 1)];
           let dx = next.x - prev.x;
@@ -152,42 +162,48 @@
           const mag = Math.hypot(dx, dy) || 1;
           dx /= mag;
           dy /= mag;
-          const half = 0.25 + Math.pow(samples[i].t, 0.72) * 3.1;
-          left.push({ x: samples[i].x - dy * half, y: samples[i].y + dx * half });
-          right.push({ x: samples[i].x + dy * half, y: samples[i].y - dx * half });
-        }
+          return { x: -dy, y: dx };
+        });
 
-        const tail = samples[0];
-        const head = samples[samples.length - 1];
-        const fill = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        fill.addColorStop(0, "rgba(255, 186, 120, 0)");
-        fill.addColorStop(0.2, "rgba(255, 190, 124, 0.12)");
-        fill.addColorStop(0.66, "rgba(255, 204, 146, 0.4)");
-        fill.addColorStop(1, "rgba(255, 226, 190, 0.68)");
+        const rgba = (r, g, b, a) => `rgba(${r},${g},${b},${Math.max(0, a).toFixed(3)})`;
+        const taper = (i) => Math.pow(clamp01(samples[i].t), 1.25);
 
-        trailCtx.beginPath();
-        trailCtx.moveTo(left[0].x, left[0].y);
-        for (let i = 1; i < left.length; i++) trailCtx.lineTo(left[i].x, left[i].y);
-        for (let i = right.length - 1; i >= 0; i--) trailCtx.lineTo(right[i].x, right[i].y);
-        trailCtx.closePath();
-        trailCtx.fillStyle = fill;
-        trailCtx.shadowColor = "rgba(255, 168, 88, 0.5)";
-        trailCtx.shadowBlur = 8;
-        trailCtx.fill();
-        trailCtx.shadowBlur = 0;
+        const paintRibbon = (halfAt, colorAt) => {
+          for (let i = 0; i < samples.length - 1; i++) {
+            if (fades[i] < 0.008 && fades[i + 1] < 0.008) continue;
+            const a = samples[i];
+            const b = samples[i + 1];
+            if (Math.hypot(b.x - a.x, b.y - a.y) < 0.04) continue;
+            const ha = halfAt(i);
+            const hb = halfAt(i + 1);
+            const na = normals[i];
+            const nb = normals[i + 1];
+            trailCtx.beginPath();
+            trailCtx.moveTo(a.x + na.x * ha, a.y + na.y * ha);
+            trailCtx.lineTo(b.x + nb.x * hb, b.y + nb.y * hb);
+            trailCtx.lineTo(b.x - nb.x * hb, b.y - nb.y * hb);
+            trailCtx.lineTo(a.x - na.x * ha, a.y - na.y * ha);
+            trailCtx.closePath();
+            const fill = trailCtx.createLinearGradient(a.x, a.y, b.x, b.y);
+            fill.addColorStop(0, colorAt(fades[i]));
+            fill.addColorStop(1, colorAt(fades[i + 1]));
+            trailCtx.fillStyle = fill;
+            trailCtx.fill();
+          }
+        };
 
-        const core = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        core.addColorStop(0, "rgba(255, 232, 206, 0)");
-        core.addColorStop(0.42, "rgba(255, 228, 198, 0.28)");
-        core.addColorStop(1, "rgba(255, 250, 244, 0.92)");
-        trailCtx.beginPath();
-        trailCtx.moveTo(tail.x, tail.y);
-        for (let i = 1; i < samples.length; i++) trailCtx.lineTo(samples[i].x, samples[i].y);
-        trailCtx.strokeStyle = core;
-        trailCtx.lineWidth = 1.2;
-        trailCtx.lineCap = "round";
-        trailCtx.lineJoin = "round";
-        trailCtx.stroke();
+        paintRibbon(
+          (i) => taper(i) * 1.85,
+          (fade) => rgba(255, 168, 88, fade * 0.3)
+        );
+        paintRibbon(
+          (i) => taper(i) * 0.95,
+          (fade) => rgba(255, 206, 154, fade * 0.62)
+        );
+        paintRibbon(
+          (i) => taper(i) * 0.36,
+          (fade) => rgba(255, 244, 228, fade * 0.9)
+        );
       };
 
       resizeTrail();
@@ -306,8 +322,9 @@
         state.y += (state.targetY - state.y) * ease;
         placeCursor(state.x, state.y);
         if (trailCtx) {
-          if (state.visible) updateTrail(state.x, state.y, performance.now());
-          drawTrail();
+          const now = performance.now();
+          if (state.visible) updateTrail(state.x, state.y, now);
+          drawTrail(now);
         }
         state.raf = requestAnimationFrame(render);
       };
