@@ -4,7 +4,7 @@
 
 (function () {
   /* Custom glow cursor — stable amber halo; white core fades in on interactive hover.
-     A short light trail follows the rendered cursor and fades within a few moments. */
+     A narrow blurred trail follows the rendered cursor and dissolves from the tail. */
   const mountSiteCursor = () => {
     if (document.querySelector(".site-cursor")) return;
 
@@ -22,7 +22,7 @@
       cursor.innerHTML =
         '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span>';
 
-      const trailLifeMs = 320;
+      const trailLifeMs = 760;
       const trailLengthPx = 150;
       const trailPoints = [];
       let trailCssWidth = 0;
@@ -117,6 +117,7 @@
               x: trailPoints[i - 1].x + (trailPoints[i].x - trailPoints[i - 1].x) * u,
               y: trailPoints[i - 1].y + (trailPoints[i].y - trailPoints[i - 1].y) * u,
               t: s / (count - 1),
+              born: trailPoints[i - 1].t + (trailPoints[i].t - trailPoints[i - 1].t) * u,
             });
             break;
           }
@@ -124,19 +125,32 @@
         return samples;
       };
 
-      const drawTrail = () => {
+      const clamp01 = (value) => Math.max(0, Math.min(1, value));
+
+      // Oldest points sit at the tail, so this drains from the end instead of
+      // clipping the streak while it is still bright.
+      const ageFadeAt = (samples, t, now) => {
+        const index = clamp01(t) * (samples.length - 1);
+        const i = Math.min(samples.length - 2, Math.floor(index));
+        const mix = index - i;
+        const born = samples[i].born + (samples[i + 1].born - samples[i].born) * mix;
+        const remain = 1 - clamp01((now - born) / trailLifeMs);
+        return remain * remain * (3 - 2 * remain);
+      };
+
+      const drawTrail = (now) => {
         if (!trailCtx) return;
-        const active = state.visible && trailSpan() >= 6;
+        const samples = state.visible ? sampleTrail(28) : [];
+        const active =
+          samples.length >= 2 && ageFadeAt(samples, 1, now) >= 0.012;
         if (!active) {
           if (!trailPainted) return;
           trailCtx.setTransform(1, 0, 0, 1, 0, 0);
+          trailCtx.filter = "none";
           trailCtx.clearRect(0, 0, trail.width, trail.height);
           trailPainted = false;
           return;
         }
-
-        const samples = sampleTrail(28);
-        if (samples.length < 2) return;
 
         trailCtx.setTransform(trailDpr, 0, 0, trailDpr, 0, 0);
         trailCtx.filter = "none";
@@ -158,7 +172,14 @@
         };
         const paintGlow = (width, blur, stops) => {
           const glow = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-          stops.forEach(([stop, color]) => glow.addColorStop(stop, color));
+          stops.forEach(([stop, color]) => {
+            const fade = ageFadeAt(samples, stop, now);
+            const aged = color.replace(
+              /[\d.]+(?=\))/,
+              (alpha) => Math.max(0, parseFloat(alpha) * fade).toFixed(3)
+            );
+            glow.addColorStop(stop, aged);
+          });
           trailCtx.filter = `blur(${blur}px)`;
           trailCtx.lineCap = "round";
           trailCtx.lineJoin = "round";
@@ -168,14 +189,14 @@
           trailCtx.stroke();
         };
 
-        // Two soft passes. The wide one is the haze; the inner one is the warmer center.
-        paintGlow(36, 16, [
+        // Same soft haze as the wide glow, with a narrower stroke and blur.
+        paintGlow(20, 10, [
           [0, "rgba(255, 168, 88, 0)"],
           [0.18, "rgba(255, 170, 92, 0.1)"],
           [0.55, "rgba(255, 180, 104, 0.28)"],
           [1, "rgba(255, 196, 128, 0.55)"],
         ]);
-        paintGlow(18, 9, [
+        paintGlow(10, 5, [
           [0, "rgba(255, 206, 156, 0)"],
           [0.3, "rgba(255, 204, 148, 0.12)"],
           [1, "rgba(255, 220, 180, 0.36)"],
@@ -299,8 +320,9 @@
         state.y += (state.targetY - state.y) * ease;
         placeCursor(state.x, state.y);
         if (trailCtx) {
-          if (state.visible) updateTrail(state.x, state.y, performance.now());
-          drawTrail();
+          const now = performance.now();
+          if (state.visible) updateTrail(state.x, state.y, now);
+          drawTrail(now);
         }
         state.raf = requestAnimationFrame(render);
       };
