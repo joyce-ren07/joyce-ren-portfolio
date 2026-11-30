@@ -22,8 +22,8 @@
       cursor.innerHTML =
         '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span>';
 
-      const trailLifeMs = 180;
-      const trailLengthPx = 96;
+      const trailLifeMs = 320;
+      const trailLengthPx = 150;
       const trailPoints = [];
       let trailCssWidth = 0;
       let trailCssHeight = 0;
@@ -135,59 +135,52 @@
           return;
         }
 
-        const samples = sampleTrail(22);
+        const samples = sampleTrail(28);
         if (samples.length < 2) return;
 
         trailCtx.setTransform(trailDpr, 0, 0, trailDpr, 0, 0);
+        trailCtx.filter = "none";
+        trailCtx.shadowBlur = 0;
         trailCtx.clearRect(0, 0, trailCssWidth, trailCssHeight);
         trailPainted = true;
 
-        const left = [];
-        const right = [];
-        for (let i = 0; i < samples.length; i++) {
-          const prev = samples[Math.max(0, i - 1)];
-          const next = samples[Math.min(samples.length - 1, i + 1)];
-          let dx = next.x - prev.x;
-          let dy = next.y - prev.y;
-          const mag = Math.hypot(dx, dy) || 1;
-          dx /= mag;
-          dy /= mag;
-          const half = 0.25 + Math.pow(samples[i].t, 0.72) * 3.1;
-          left.push({ x: samples[i].x - dy * half, y: samples[i].y + dx * half });
-          right.push({ x: samples[i].x + dy * half, y: samples[i].y - dx * half });
-        }
-
         const tail = samples[0];
         const head = samples[samples.length - 1];
-        const fill = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        fill.addColorStop(0, "rgba(255, 186, 120, 0)");
-        fill.addColorStop(0.2, "rgba(255, 190, 124, 0.12)");
-        fill.addColorStop(0.66, "rgba(255, 204, 146, 0.4)");
-        fill.addColorStop(1, "rgba(255, 226, 190, 0.68)");
+        const trace = () => {
+          trailCtx.beginPath();
+          trailCtx.moveTo(samples[0].x, samples[0].y);
+          for (let i = 1; i < samples.length - 1; i++) {
+            const midX = (samples[i].x + samples[i + 1].x) / 2;
+            const midY = (samples[i].y + samples[i + 1].y) / 2;
+            trailCtx.quadraticCurveTo(samples[i].x, samples[i].y, midX, midY);
+          }
+          trailCtx.lineTo(head.x, head.y);
+        };
+        const paintGlow = (width, blur, stops) => {
+          const glow = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+          stops.forEach(([stop, color]) => glow.addColorStop(stop, color));
+          trailCtx.filter = `blur(${blur}px)`;
+          trailCtx.lineCap = "round";
+          trailCtx.lineJoin = "round";
+          trailCtx.lineWidth = width;
+          trailCtx.strokeStyle = glow;
+          trace();
+          trailCtx.stroke();
+        };
 
-        trailCtx.beginPath();
-        trailCtx.moveTo(left[0].x, left[0].y);
-        for (let i = 1; i < left.length; i++) trailCtx.lineTo(left[i].x, left[i].y);
-        for (let i = right.length - 1; i >= 0; i--) trailCtx.lineTo(right[i].x, right[i].y);
-        trailCtx.closePath();
-        trailCtx.fillStyle = fill;
-        trailCtx.shadowColor = "rgba(255, 168, 88, 0.5)";
-        trailCtx.shadowBlur = 8;
-        trailCtx.fill();
-        trailCtx.shadowBlur = 0;
-
-        const core = trailCtx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        core.addColorStop(0, "rgba(255, 232, 206, 0)");
-        core.addColorStop(0.42, "rgba(255, 228, 198, 0.28)");
-        core.addColorStop(1, "rgba(255, 250, 244, 0.92)");
-        trailCtx.beginPath();
-        trailCtx.moveTo(tail.x, tail.y);
-        for (let i = 1; i < samples.length; i++) trailCtx.lineTo(samples[i].x, samples[i].y);
-        trailCtx.strokeStyle = core;
-        trailCtx.lineWidth = 1.2;
-        trailCtx.lineCap = "round";
-        trailCtx.lineJoin = "round";
-        trailCtx.stroke();
+        // Two soft passes. The wide one is the haze; the inner one is the warmer center.
+        paintGlow(36, 16, [
+          [0, "rgba(255, 168, 88, 0)"],
+          [0.18, "rgba(255, 170, 92, 0.1)"],
+          [0.55, "rgba(255, 180, 104, 0.28)"],
+          [1, "rgba(255, 196, 128, 0.55)"],
+        ]);
+        paintGlow(18, 9, [
+          [0, "rgba(255, 206, 156, 0)"],
+          [0.3, "rgba(255, 204, 148, 0.12)"],
+          [1, "rgba(255, 220, 180, 0.36)"],
+        ]);
+        trailCtx.filter = "none";
       };
 
       resizeTrail();
