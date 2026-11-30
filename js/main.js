@@ -2038,13 +2038,14 @@
     const completeStackEntrance = () => {
       if (!collage) return;
       window.clearTimeout(stackEntranceTimer);
-      collage.classList.add("is-ready", "is-revealed", "is-settled", "is-stack-idle");
+      collage.classList.add("is-ready", "is-revealed", "is-settled");
     };
 
     const disperseCollage = () => {
       if (!collage || dispersed) return;
       completeStackEntrance();
       dispersed = true;
+      collage.classList.remove("is-stack-hot");
       collage.classList.add("is-dispersed");
       collage.classList.remove("is-stacked");
       collage.setAttribute("aria-label", "Artwork gallery");
@@ -2081,6 +2082,18 @@
       setExpandHintVisible(true);
       fitCollageHeight();
       expandHint?.focus();
+      collage.classList.remove("is-stack-hot");
+      if (!reducedMotion) {
+        const watchUntil = performance.now() + 1100;
+        const watchHover = () => {
+          if (!collage.classList.contains("is-stacked") || dispersed) return;
+          const front = collage.querySelector(".canvas-gallery__image--stack-front");
+          const hot = Boolean(front && (front.matches(":hover") || front.matches(":focus-visible")));
+          collage.classList.toggle("is-stack-hot", hot);
+          if (performance.now() < watchUntil) requestAnimationFrame(watchHover);
+        };
+        requestAnimationFrame(watchHover);
+      }
     };
 
     if (reducedMotion) {
@@ -2136,15 +2149,41 @@
           stackEntranceTimer = window.setTimeout(() => {
             if (!collage.classList.contains("is-stacked") || dispersed) return;
             collage.classList.add("is-settled");
-            stackEntranceTimer = window.setTimeout(() => {
-              if (!collage.classList.contains("is-stacked") || dispersed) return;
-              collage.classList.add("is-stack-idle");
-            }, 1200);
           }, 700);
         });
       });
     };
     playStackEntrance();
+
+    const stackFront = collage?.querySelector(".canvas-gallery__image--stack-front");
+    if (collage && stackFront && !reducedMotion) {
+      let stackFrontFocused = false;
+      const publishStackHover = (pointerHot) => {
+        const hot = !dispersed
+          && collage.classList.contains("is-stacked")
+          && (pointerHot || stackFrontFocused);
+        collage.classList.toggle("is-stack-hot", hot);
+      };
+      const pointerIsOnStack = (target) => target instanceof Node
+        && (target === stackFront || stackFront.contains(target));
+
+      document.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        publishStackHover(pointerIsOnStack(event.target));
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", () => {
+        publishStackHover(false);
+      }, { passive: true });
+      stackFront.addEventListener("focusin", () => {
+        stackFrontFocused = stackFront.matches(":focus-visible");
+        publishStackHover(stackFront.matches(":hover"));
+      });
+      stackFront.addEventListener("focusout", () => {
+        stackFrontFocused = false;
+        publishStackHover(stackFront.matches(":hover"));
+      });
+      publishStackHover(stackFront.matches(":hover"));
+    }
 
     if (collage) {
       const onStackActivate = (event) => {
