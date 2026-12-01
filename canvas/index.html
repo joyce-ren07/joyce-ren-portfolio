@@ -14,9 +14,23 @@
   <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/main.css">
   <script>
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("canvas-stack-enter");
-    }
+    (function () {
+      var reset = false;
+      try {
+        reset = sessionStorage.getItem("canvas-nav-reset") === "1";
+        if (reset) sessionStorage.removeItem("canvas-nav-reset");
+      } catch (e) {}
+      /* A same-page Canvas click reloads this document. Keep that load at the
+         top so the stack entrance matches arriving from another page. */
+      if (reset && "scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("canvas-stack-enter");
+      }
+      if (reset) {
+        document.documentElement.dataset.canvasNavReset = "1";
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    })();
   </script>
 </head>
 <body class="canvas-page">
@@ -27,7 +41,7 @@
         <a href="../index.html" class="case-topbar__logo" aria-label="Joyce Ren home"></a>
         <nav id="site-nav" class="case-topbar__nav" aria-label="Main">
           <a href="../index.html#work">Work</a>
-          <a href="index.html" aria-current="page">Canvas</a>
+          <a href="../canvas/index.html" aria-current="page">Canvas</a>
           <a href="../about/index.html">About</a>
         </nav>
       </div>
