@@ -8295,11 +8295,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 }
 
 #process .case-section-heading + .case-process-duo {
-  margin-top: var(--case-subsection-gap, 120px);
-}
-
-#process .case-section-heading:has(+ .case-process-duo) {
-  margin-bottom: 0;
+  margin-top: 0;
 }
 
 @media (max-width: 700px) {
@@ -9241,14 +9237,18 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   margin-bottom: clamp(2rem, 5vh, 3rem);
 }
 
-#research .case-section-heading,
-#process .case-section-heading {
-  margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
-}
-
 #research .case-section-heading + .case-process-key,
 #process .case-section-heading + .case-process-key,
 #process .case-section-heading + .case-process-competitive {
+  margin-top: 0;
+}
+
+/* A large subheading that opens a section sits in the section heading's
+   own margin, the same gap as Home Start's problem statement. Later
+   subheadings in the section keep the subsection gap. */
+#research .case-section-heading + .case-process-key > .case-subheading--large:first-child,
+#process .case-section-heading + .case-process-key > .case-subheading--large:first-child,
+#process .case-section-heading + .case-process-competitive > .case-subheading--large:first-child {
   margin-top: 0;
 }
 
