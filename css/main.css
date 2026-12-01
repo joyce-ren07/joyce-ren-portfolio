@@ -12037,10 +12037,23 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   initial-value: 0;
 }
 
+@property --stack-hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --stack-mode {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .canvas-page .canvas-gallery__collage {
   --canvas-plate-max: 11.5rem;
   --canvas-stack-height: 28rem;
   --stack-open: 0;
+  --stack-hover: 0;
   position: relative;
   display: block;
   width: min(100%, 74rem);
@@ -12048,7 +12061,9 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   min-height: 0;
   height: 116rem;
   margin-inline: auto;
-  transition: height 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    height 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    --stack-hover 0.72s cubic-bezier(0.4, 0, 0.18, 1);
 }
 
 /* Avoid a first-paint leap from dispersed slots / auto height into the stack. */
@@ -12082,7 +12097,8 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-reve
     height 1.05s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.8s cubic-bezier(0.2, 0.65, 0.2, 1),
     filter 1.05s cubic-bezier(0.25, 0.45, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.65, 0.2, 1);
+    transform 0.9s cubic-bezier(0.2, 0.65, 0.2, 1),
+    --stack-hover 0.72s cubic-bezier(0.4, 0, 0.18, 1);
 }
 
 html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is-settled) .canvas-gallery__image {
@@ -12097,7 +12113,7 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
   position: absolute;
   left: 50%;
   bottom: 1.15rem;
-  z-index: 20;
+  z-index: 40;
   translate: -50% 0;
   appearance: none;
   -webkit-appearance: none;
@@ -12183,6 +12199,10 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
   --stack-rot: 0deg;
   --stack-x: 0px;
   --stack-y: 0px;
+  --stack-mode: 0;
+  --stack-fan: 1;
+  --stack-gather: 1;
+  --stack-lift: 0.55rem;
   position: absolute;
   display: block;
   width: var(--canvas-plate-w);
@@ -12194,19 +12214,32 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
   cursor: pointer;
   opacity: 1;
   translate: 0 0;
-  transform: none;
+  /* One formula for rest, hover, gather, and scatter. Only the registered
+     numbers change, so the fan never swaps transform strings and snaps. */
+  transform:
+    translate(
+      calc(-50% * var(--stack-mode)),
+      calc(-50% * var(--stack-mode) - var(--stack-lift) * var(--stack-hover) * var(--stack-mode))
+    )
+    rotate(calc(var(--stack-rot) * var(--stack-mode) * (1 + var(--stack-open) * var(--stack-gather) * 2.1 + var(--stack-hover) * var(--stack-fan) * 0.75)))
+    translate(
+      calc(var(--stack-x) * var(--stack-mode) * (1 + var(--stack-open) * var(--stack-gather) * 2.8 + var(--stack-hover) * var(--stack-fan) * 1.15)),
+      calc(var(--stack-y) * var(--stack-mode) * (1 + var(--stack-open) * var(--stack-gather) * 2.8 + var(--stack-hover) * var(--stack-fan) * 1.15))
+    );
   transform-origin: center center;
   transition:
     left 1.05s cubic-bezier(0.22, 1, 0.36, 1),
     top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     max-width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease;
+    opacity 0.55s ease,
+    --stack-mode 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    --stack-open 1.05s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(0.055s * var(--canvas-plate-i, 0));
 }
 
 .canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__image {
+  --stack-mode: 1;
   left: 50% !important;
   top: 46% !important;
   right: auto !important;
@@ -12215,40 +12248,35 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
   z-index: calc(1 + var(--canvas-plate-i, 0));
   /* Non-front plates don't steal hover through peeking edges */
   pointer-events: none;
-  transform:
-    translate(-50%, -50%)
-    rotate(calc(var(--stack-rot) * (1 + var(--stack-open) * 2.1)))
-    translate(
-      calc(var(--stack-x) * (1 + var(--stack-open) * 2.8)),
-      calc(var(--stack-y) * (1 + var(--stack-open) * 2.8))
-    );
-  transition:
-    left 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease;
   transition-delay: 0s;
 }
 
-/* Let --stack-open drive the gather. A transform transition would swallow it. */
-html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is-stack-idle) .canvas-gallery__image {
-  transition:
-    left 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease,
-    --stack-open 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+.canvas-page .canvas-gallery__collage.is-stacked.is-stack-hot {
+  --stack-hover: 1;
 }
 
 .canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__image--stack-front {
   --stack-rot: -2deg;
   --stack-x: 0.1rem;
   --stack-y: -0.15rem;
+  /* Keep this plate's box still during the gather and the hover fan.
+     The painting itself rises on the inner media. */
+  --stack-fan: 0;
+  --stack-gather: 0;
+  --stack-lift: 0rem;
   z-index: 30;
   pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__image--stack-front::before {
+    content: "";
+    position: absolute;
+    top: -5.5rem;
+    right: -6.5rem;
+    bottom: -2.25rem;
+    left: -6.5rem;
+  }
 }
 
 .canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__media {
@@ -12263,6 +12291,11 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is
   max-height: 16.5rem;
   object-fit: cover;
   object-position: center;
+}
+
+.canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__image--stack-front .canvas-gallery__media {
+  transform: translateY(calc(var(--stack-hover) * -1rem));
+  transition: none;
 }
 
 /* One soft shadow under the pile, not a mat around each painting */
@@ -12280,29 +12313,9 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is
   pointer-events: none;
 }
 
-/* Hover: fan only while the painting stack itself is hovered/focused — not empty collage padding */
-.canvas-page .canvas-gallery__collage.is-stacked:has(.canvas-gallery__image--stack-front:is(:hover, :focus-visible, :focus-within)) .canvas-gallery__image {
-  transform:
-    translate(-50%, calc(-50% - 0.55rem))
-    rotate(calc(var(--stack-rot) * 1.75))
-    translate(calc(var(--stack-x) * 2.15), calc(var(--stack-y) * 2.15));
-}
-
-.canvas-page .canvas-gallery__collage.is-stacked:has(.canvas-gallery__image--stack-front:is(:hover, :focus-visible, :focus-within)) .canvas-gallery__image--stack-front {
-  z-index: 31;
-  transform:
-    translate(-50%, calc(-50% - 1rem))
-    rotate(var(--stack-rot))
-    translate(var(--stack-x), var(--stack-y));
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .canvas-page .canvas-gallery__collage.is-stacked:has(.canvas-gallery__image--stack-front:is(:hover, :focus-visible, :focus-within)) .canvas-gallery__image,
-  .canvas-page .canvas-gallery__collage.is-stacked:has(.canvas-gallery__image--stack-front:is(:hover, :focus-visible, :focus-within)) .canvas-gallery__image--stack-front {
-    transform:
-      translate(-50%, -50%)
-      rotate(var(--stack-rot))
-      translate(var(--stack-x), var(--stack-y));
+  .canvas-page .canvas-gallery__collage.is-stacked.is-stack-hot {
+    --stack-hover: 0;
   }
 }
 
@@ -12318,10 +12331,6 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is
 .canvas-page .canvas-gallery__image:nth-child(9) { --stack-rot: -2deg; --stack-x: 0.85rem; --stack-y: 0.1rem; }
 .canvas-page .canvas-gallery__image:nth-child(10) { --stack-rot: 5deg; --stack-x: -0.2rem; --stack-y: 0.6rem; }
 .canvas-page .canvas-gallery__image:nth-child(11) { --stack-rot: -7deg; --stack-x: 0.5rem; --stack-y: -0.25rem; }
-
-.canvas-page .canvas-gallery__collage.is-dispersed .canvas-gallery__image {
-  transform: none;
-}
 
 .canvas-page .canvas-gallery__index,
 .canvas-page .canvas-gallery__image figcaption {
@@ -12569,8 +12578,7 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is
   transform: scale(1.03);
 }
 
-.canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__image:is(:hover, :focus-visible, :focus-within) .canvas-gallery__media,
-.canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__image:is(:hover, :focus-visible, :focus-within) .canvas-gallery__media img {
+.canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__media img {
   transform: none;
 }
 
@@ -12930,10 +12938,10 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked:not(.is
     width: min(78%, 16rem);
     max-width: 78%;
     margin-bottom: clamp(2.4rem, 8vw, 3.6rem);
-    transform: none;
     transition:
       opacity 0.55s ease,
-      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      --stack-mode 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      --stack-open 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .canvas-page .canvas-gallery__collage.is-stacked .canvas-gallery__image {
