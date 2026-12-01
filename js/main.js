@@ -684,6 +684,27 @@
         const isSamePageHash = hashIndex !== -1 && !href.startsWith("http");
         const navigatesAway = leavesCurrentPage(href);
 
+        // The canvas page is served at /canvas (no trailing slash). A same-folder
+        // link such as "index.html" then resolves to the site root and sends
+        // the visitor home. Clicking Canvas while already here should load the
+        // canvas page again, the same way arriving from another page does.
+        if (
+          document.body.classList.contains("canvas-page") &&
+          getNavItemId(link) === "canvas"
+        ) {
+          event.preventDefault();
+          try {
+            sessionStorage.setItem("canvas-nav-reset", "1");
+          } catch (_) {
+            /* ignore storage errors */
+          }
+          // Set before the reload so the next document does not restore the
+          // expanded gallery's scroll position.
+          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          window.location.reload();
+          return;
+        }
+
         if (navigatesAway) {
           rememberNavTransition(link);
         }
@@ -1948,6 +1969,21 @@
     document.addEventListener("fullscreenchange", updateFullscreenLabel);
     setSlide(0);
     updateFullscreenLabel();
+  }
+
+  /* A Canvas nav click reloads this document. Stay at the top, then return
+     scroll restoration to the browser for later visits. */
+  if (document.documentElement.dataset.canvasNavReset === "1") {
+    const pinTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    pinTop();
+    delete document.documentElement.dataset.canvasNavReset;
+    window.addEventListener("load", () => {
+      pinTop();
+      window.setTimeout(() => {
+        pinTop();
+        if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+      }, 0);
+    });
   }
 
   /* Canvas catalog plates — click to open side-detail lightbox */
