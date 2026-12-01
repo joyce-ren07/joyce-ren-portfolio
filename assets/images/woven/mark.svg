@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="warp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f3e4d4"/>
+      <stop offset="48%" stop-color="#e4ccb6"/>
+      <stop offset="100%" stop-color="#c9ad93"/>
+    </linearGradient>
+    <linearGradient id="warp-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f6d7b4"/>
+      <stop offset="46%" stop-color="#e2b07a"/>
+      <stop offset="100%" stop-color="#c48b52"/>
+    </linearGradient>
+    <linearGradient id="weft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf6"/>
+      <stop offset="46%" stop-color="#f4e7db"/>
+      <stop offset="100%" stop-color="#e6d3c2"/>
+    </linearGradient>
+    <linearGradient id="weft-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf3ea"/>
+      <stop offset="46%" stop-color="#ecdccb"/>
+      <stop offset="100%" stop-color="#dcc4ae"/>
+    </linearGradient>
+    <clipPath id="swatch">
+      <rect width="300" height="190" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="300" height="190" rx="28" fill="#f6eee4"/>
+  <g clip-path="url(#swatch)">
+  <rect x="2" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="20" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="38" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="56" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="74" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="92" y="-12" width="8" height="214" fill="url(#warp-accent)"/>
+  <rect x="110" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="128" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="146" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="164" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="182" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="200" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="218" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="236" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="254" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="272" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="290" y="-12" width="8" height="214" fill="url(#warp)"/>
+  <rect x="-12" y="2" width="324" height="7" fill="url(#weft)"/>
+  <rect x="-12" y="18" width="324" height="7" fill="url(#weft-deep)"/>
+  <rect x="-12" y="34" width="324" height="7" fill="url(#weft)"/>
+  <rect x="-12" y="50" width="324" height="7" fill="url(#weft-deep)"/>
+  <rect x="-12" y="66" width="324" height="7" fill="url(#weft)"/>
+  <rect x="-12" y="82" width="324" height="7" fill="url(#weft-deep)"/>
+  <rect x="-12" y="98" width="324" height="7" fill="url(#weft)"/>
+  <rect x="-12" y="114" width="324" height="7" fill="url(#weft-deep)"/>
+  <rect x="-12" y="130" width="324" height="7" fill="url(#weft)"/>
+  <rect x="-12" y="146" width="324" height="7" fill="url(#weft-deep)"/>
+  <rect x="-12" y="162" width="324" height="7" fill="url(#weft)"/>
+  <rect x="-12" y="178" width="324" height="7" fill="url(#weft-deep)"/>
+  <rect x="2" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="2" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="2" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="2" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="2" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="2" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="20" y="17" width="8" height="9" fill="url(#warp)"/>
+  <rect x="20" y="49" width="8" height="9" fill="url(#warp)"/>
+  <rect x="20" y="81" width="8" height="9" fill="url(#warp)"/>
+  <rect x="20" y="113" width="8" height="9" fill="url(#warp)"/>
+  <rect x="20" y="145" width="8" height="9" fill="url(#warp)"/>
+  <rect x="20" y="177" width="8" height="9" fill="url(#warp)"/>
+  <rect x="38" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="38" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="38" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="38" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="38" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="38" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="56" y="17" width="8" height="9" fill="url(#warp)"/>
+  <rect x="56" y="49" width="8" height="9" fill="url(#warp)"/>
+  <rect x="56" y="81" width="8" height="9" fill="url(#warp)"/>
+  <rect x="56" y="113" width="8" height="9" fill="url(#warp)"/>
+  <rect x="56" y="145" width="8" height="9" fill="url(#warp)"/>
+  <rect x="56" y="177" width="8" height="9" fill="url(#warp)"/>
+  <rect x="74" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="74" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="74" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="74" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="74" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="74" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="92" y="17" width="8" height="9" fill="url(#warp-accent)"/>
+  <rect x="92" y="49" width="8" height="9" fill="url(#warp-accent)"/>
+  <rect x="92" y="81" width="8" height="9" fill="url(#warp-accent)"/>
+  <rect x="92" y="113" width="8" height="9" fill="url(#warp-accent)"/>
+  <rect x="92" y="145" width="8" height="9" fill="url(#warp-accent)"/>
+  <rect x="92" y="177" width="8" height="9" fill="url(#warp-accent)"/>
+  <rect x="110" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="110" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="110" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="110" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="110" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="110" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="128" y="17" width="8" height="9" fill="url(#warp)"/>
+  <rect x="128" y="49" width="8" height="9" fill="url(#warp)"/>
+  <rect x="128" y="81" width="8" height="9" fill="url(#warp)"/>
+  <rect x="128" y="113" width="8" height="9" fill="url(#warp)"/>
+  <rect x="128" y="145" width="8" height="9" fill="url(#warp)"/>
+  <rect x="128" y="177" width="8" height="9" fill="url(#warp)"/>
+  <rect x="146" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="146" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="146" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="146" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="146" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="146" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="164" y="17" width="8" height="9" fill="url(#warp)"/>
+  <rect x="164" y="49" width="8" height="9" fill="url(#warp)"/>
+  <rect x="164" y="81" width="8" height="9" fill="url(#warp)"/>
+  <rect x="164" y="113" width="8" height="9" fill="url(#warp)"/>
+  <rect x="164" y="145" width="8" height="9" fill="url(#warp)"/>
+  <rect x="164" y="177" width="8" height="9" fill="url(#warp)"/>
+  <rect x="182" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="182" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="182" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="182" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="182" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="182" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="200" y="17" width="8" height="9" fill="url(#warp)"/>
+  <rect x="200" y="49" width="8" height="9" fill="url(#warp)"/>
+  <rect x="200" y="81" width="8" height="9" fill="url(#warp)"/>
+  <rect x="200" y="113" width="8" height="9" fill="url(#warp)"/>
+  <rect x="200" y="145" width="8" height="9" fill="url(#warp)"/>
+  <rect x="200" y="177" width="8" height="9" fill="url(#warp)"/>
+  <rect x="218" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="218" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="218" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="218" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="218" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="218" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="236" y="17" width="8" height="9" fill="url(#warp)"/>
+  <rect x="236" y="49" width="8" height="9" fill="url(#warp)"/>
+  <rect x="236" y="81" width="8" height="9" fill="url(#warp)"/>
+  <rect x="236" y="113" width="8" height="9" fill="url(#warp)"/>
+  <rect x="236" y="145" width="8" height="9" fill="url(#warp)"/>
+  <rect x="236" y="177" width="8" height="9" fill="url(#warp)"/>
+  <rect x="254" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="254" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="254" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="254" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="254" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="254" y="161" width="8" height="9" fill="url(#warp)"/>
+  <rect x="272" y="17" width="8" height="9" fill="url(#warp)"/>
+  <rect x="272" y="49" width="8" height="9" fill="url(#warp)"/>
+  <rect x="272" y="81" width="8" height="9" fill="url(#warp)"/>
+  <rect x="272" y="113" width="8" height="9" fill="url(#warp)"/>
+  <rect x="272" y="145" width="8" height="9" fill="url(#warp)"/>
+  <rect x="272" y="177" width="8" height="9" fill="url(#warp)"/>
+  <rect x="290" y="1" width="8" height="9" fill="url(#warp)"/>
+  <rect x="290" y="33" width="8" height="9" fill="url(#warp)"/>
+  <rect x="290" y="65" width="8" height="9" fill="url(#warp)"/>
+  <rect x="290" y="97" width="8" height="9" fill="url(#warp)"/>
+  <rect x="290" y="129" width="8" height="9" fill="url(#warp)"/>
+  <rect x="290" y="161" width="8" height="9" fill="url(#warp)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="298.5" height="188.5" rx="27.5" fill="none" stroke="#e4d0bc" stroke-opacity="0.85"/>
+</svg>
