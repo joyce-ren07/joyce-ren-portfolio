@@ -10859,7 +10859,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 }
 
 .case-study-page--current #solution .case-solution-group + .case-body {
-  margin-top: var(--case-subsection-gap, 120px);
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .case-study-page--current .case-competitive__icon--sf {
