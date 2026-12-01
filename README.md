@@ -47,6 +47,7 @@ The live domain [joyceren.com](https://joyceren.com) is a **Vercel production** 
   - Title **64px** (`--text-title-size`)
   - Subheading / secondary **32px** (`--text-secondary-size`)
   - Tertiary / body **16px** (`--text-tertiary-size`)
+  - Quaternary / label **12px** (`--text-quaternary-size`)
 - Spacing scale (also in `DESIGN.md`):
   - Section gap **180px** (`--case-section-gap`)
   - Subsection gap **120px** (`--case-subsection-gap`)
