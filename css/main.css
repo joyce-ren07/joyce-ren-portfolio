@@ -843,7 +843,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 /* Hovering one case study softens the others so the active card stays sharp. */
 @media (hover: hover) and (pointer: fine) {
   .work-grid:has(> li:hover, > li:focus-within) > li:not(:hover):not(:focus-within) .work-card {
-    filter: blur(4px);
+    filter: blur(3px);
   }
 
   .work-grid > li:hover,
