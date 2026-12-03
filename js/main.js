@@ -1288,13 +1288,59 @@
     logo.playbackRate = 1;
 
     const demoRate = Number(flow.getAttribute("data-playback-rate"));
-    const applyDemoRate = () => {
-      if (!Number.isFinite(demoRate) || demoRate <= 0) return;
-      flow.playbackRate = demoRate;
+    // Optional faster window in source seconds, "start-end@rate".
+    // 7–11.5s is the "Why this book…" textbox being typed.
+    const playbackBurst = (() => {
+      const raw = flow.getAttribute("data-playback-burst");
+      if (!raw) return null;
+      const match = raw.trim().match(
+        /^(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)@(\d+(?:\.\d+)?)$/
+      );
+      if (!match) return null;
+      const start = Number(match[1]);
+      const end = Number(match[2]);
+      const rate = Number(match[3]);
+      if (!(end > start) || !(rate > 0)) return null;
+      return { start, end, rate };
+    })();
+
+    const rateForTime = (time) => {
+      if (
+        playbackBurst &&
+        time >= playbackBurst.start &&
+        time < playbackBurst.end
+      ) {
+        return playbackBurst.rate;
+      }
+      return demoRate;
     };
+
+    const applyDemoRate = () => {
+      const next = rateForTime(flow.currentTime || 0);
+      if (!Number.isFinite(next) || next <= 0) return;
+      if (Math.abs(flow.playbackRate - next) > 0.01) flow.playbackRate = next;
+    };
+
+    let burstWatchArmed = false;
+    const armBurstWatch = () => {
+      if (burstWatchArmed || typeof flow.requestVideoFrameCallback !== "function") return;
+      burstWatchArmed = true;
+      flow.requestVideoFrameCallback(() => {
+        burstWatchArmed = false;
+        applyDemoRate();
+        if (!flow.paused && !flow.ended) armBurstWatch();
+      });
+    };
+
     applyDemoRate();
     flow.addEventListener("loadedmetadata", applyDemoRate);
-    flow.addEventListener("play", applyDemoRate);
+    flow.addEventListener("seeked", applyDemoRate);
+    flow.addEventListener("timeupdate", applyDemoRate);
+    flow.addEventListener("play", () => {
+      applyDemoRate();
+      armBurstWatch();
+    });
+    armBurstWatch();
 
     const play = (video) => {
       if (video === flow) applyDemoRate();
@@ -1532,8 +1578,10 @@
     }
   }
 
-  /* Optional playback-rate overrides for cover / demo videos */
+  /* Optional playback-rate overrides for cover / demo videos.
+     The Woven cover sets its own rate, including a faster typing window. */
   document.querySelectorAll("video[data-playback-rate]").forEach((video) => {
+    if (video.closest(".woven-cover")) return;
     const rate = Number(video.getAttribute("data-playback-rate"));
     if (!Number.isFinite(rate) || rate <= 0) return;
     const applyRate = () => {
