@@ -1289,7 +1289,7 @@
 
     const demoRate = Number(flow.getAttribute("data-playback-rate"));
     // Optional faster window in source seconds, "start-end@rate".
-    // 7–11.5s is the "Why this book…" textbox being typed.
+    // 4.85–9.35s is the "Why this book…" textbox being typed.
     const playbackBurst = (() => {
       const raw = flow.getAttribute("data-playback-burst");
       if (!raw) return null;
