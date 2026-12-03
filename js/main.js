@@ -1097,9 +1097,11 @@
   }
 
   /* Project cover videos — muted autoplay/replay without controls */
-  const coverVideos = document.querySelectorAll(
-    ".portfolio-page .work-card__image video, .case-hero-image--video"
-  );
+  const coverVideos = Array.from(
+    document.querySelectorAll(
+      ".portfolio-page .work-card__image video, .case-hero-image--video"
+    )
+  ).filter((video) => !video.closest(".woven-cover"));
 
   if (coverVideos.length) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1256,6 +1258,120 @@
     document.addEventListener("visibilitychange", resumeVisibleCovers);
     window.addEventListener("pageshow", resumeVisibleCovers);
   }
+
+  /* Woven cover — the logo draws in over the side gradients, fades to white,
+     then the existing flow recording takes over and loops. */
+  document.querySelectorAll(".woven-cover").forEach((cover) => {
+    const logo = cover.querySelector(".woven-cover__logo");
+    const flow = cover.querySelector(".woven-cover__video");
+    if (!logo || !flow) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const prepare = (video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.autoplay = false;
+      video.removeAttribute("autoplay");
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.removeAttribute("controls");
+      video.controls = false;
+      video.loop = false;
+    };
+
+    prepare(logo);
+    prepare(flow);
+    flow.loop = true;
+
+    const play = (video) => {
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+    };
+
+    if (reducedMotion) {
+      cover.classList.add("is-flow");
+      try {
+        flow.currentTime = 0;
+      } catch {
+        /* Media may still be loading. */
+      }
+      flow.pause();
+      return;
+    }
+
+    let phase = "logo";
+
+    const fadeMs = () => {
+      const seconds = Number.parseFloat(
+        getComputedStyle(cover).getPropertyValue("--woven-fade")
+      );
+      return Number.isFinite(seconds) ? seconds * 1000 + 40 : 890;
+    };
+
+    const showFlow = () => {
+      if (phase === "flow") return;
+      phase = "flow";
+      try {
+        flow.currentTime = 0;
+      } catch {
+        /* Ignore seek failures while media is loading. */
+      }
+      play(flow);
+      cover.classList.add("is-flow");
+      cover.classList.remove("is-washing");
+    };
+
+    const fadeToWhite = () => {
+      if (phase !== "logo") return;
+      phase = "washing";
+      cover.classList.add("is-washing");
+      window.setTimeout(showFlow, fadeMs());
+    };
+
+    logo.addEventListener("ended", fadeToWhite);
+    logo.addEventListener("error", fadeToWhite);
+
+    const inView = () => {
+      const rect = cover.getBoundingClientRect();
+      const viewport = window.innerHeight || document.documentElement.clientHeight;
+      const visible = Math.min(rect.bottom, viewport) - Math.max(rect.top, 0);
+      return visible > Math.min(rect.height, viewport) * 0.35;
+    };
+
+    const syncPlayback = () => {
+      if (document.hidden) return;
+      if (phase === "flow") {
+        if (flow.paused || flow.ended) play(flow);
+        return;
+      }
+      if (phase !== "logo") return;
+      if (inView()) play(logo);
+      else logo.pause();
+    };
+
+    logo.addEventListener("canplay", syncPlayback);
+    flow.addEventListener("canplay", syncPlayback);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(syncPlayback, {
+        threshold: [0, 0.35, 0.6],
+      });
+      observer.observe(cover);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && phase === "logo") {
+        logo.pause();
+        return;
+      }
+      syncPlayback();
+    });
+    window.addEventListener("pageshow", syncPlayback);
+    syncPlayback();
+  });
 
   /* About page — blur-fade like the home work grid. The photo row sharpens left to right. */
   const aboutRoot = document.querySelector(".about-page");
