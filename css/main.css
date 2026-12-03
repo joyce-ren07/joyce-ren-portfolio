@@ -1135,13 +1135,15 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
       ellipse 78% 120% at 110% -10%,
       rgba(92, 94, 177, 0.16) 0%,
       rgba(92, 94, 177, 0.07) 34%,
-      rgba(92, 94, 177, 0) 68%
+      rgba(92, 94, 177, 0.022) 64%,
+      rgba(92, 94, 177, 0) 88%
     ),
     radial-gradient(
       ellipse 48% 70% at -10% 110%,
       rgba(92, 94, 177, 0.16) 0%,
       rgba(92, 94, 177, 0.07) 34%,
-      rgba(92, 94, 177, 0) 70%
+      rgba(92, 94, 177, 0.022) 64%,
+      rgba(92, 94, 177, 0) 90%
     );
 }
 
@@ -1151,13 +1153,15 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
       ellipse 50% 86% at 104% -2%,
       rgba(92, 94, 177, 0.4) 0%,
       rgba(92, 94, 177, 0.15) 36%,
-      rgba(92, 94, 177, 0) 74%
+      rgba(92, 94, 177, 0.04) 66%,
+      rgba(92, 94, 177, 0) 90%
     ),
     radial-gradient(
       ellipse 32% 48% at -2% 102%,
       rgba(92, 94, 177, 0.4) 0%,
       rgba(92, 94, 177, 0.15) 36%,
-      rgba(92, 94, 177, 0) 74%
+      rgba(92, 94, 177, 0.04) 66%,
+      rgba(92, 94, 177, 0) 90%
     );
 }
 
