@@ -1009,6 +1009,9 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .woven-cover__video::-webkit-media-controls,
 .woven-cover__video::-webkit-media-controls-enclosure,
 .woven-cover__video::-webkit-media-controls-start-playback-button,
+.woven-cover__logo::-webkit-media-controls,
+.woven-cover__logo::-webkit-media-controls-enclosure,
+.woven-cover__logo::-webkit-media-controls-start-playback-button,
 .case-hero-image--video::-webkit-media-controls,
 .case-hero-image--video::-webkit-media-controls-enclosure,
 .case-hero-image--video::-webkit-media-controls-start-playback-button {
@@ -1101,6 +1104,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 }
 
 .woven-cover {
+  --woven-fade: 0.85s;
   position: relative;
   display: flex;
   align-items: flex-start;
@@ -1113,13 +1117,14 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 }
 
 /* Round blooms in the side margins, stacked so the falloff stays soft.
-   They stop before the recording, so the screen edges stay solid. */
+   They stay above both videos and the white fade, and stop before the
+   recording so the screen edges stay solid. */
 .woven-cover::before,
 .woven-cover::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 4;
   pointer-events: none;
 }
 
@@ -1170,6 +1175,50 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   background: transparent;
   border: 0;
   pointer-events: none;
+  opacity: 0;
+}
+
+.woven-cover.is-washing .woven-cover__video,
+.woven-cover.is-flow .woven-cover__video {
+  opacity: 1;
+}
+
+.woven-cover__logo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+.woven-cover.is-flow .woven-cover__logo {
+  visibility: hidden;
+}
+
+/* White veil between the logo and the flow. Gradients stay above it. */
+.woven-cover__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--woven-fade) ease;
+}
+
+.woven-cover.is-washing .woven-cover__wash {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .woven-cover__logo,
+  .woven-cover__wash {
+    display: none;
+  }
 }
 
 .work-card__caption {
