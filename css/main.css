@@ -1121,24 +1121,15 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   pointer-events: none;
 }
 
-.woven-cover__frame {
+.woven-cover__video {
   position: relative;
   z-index: 1;
-  height: 100%;
-  aspect-ratio: 368 / 422;
-  overflow: hidden;
-  background: #fff;
-}
-
-.woven-cover__video {
-  position: absolute;
-  inset: 0;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  background: #fff;
+  height: 88%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: transparent;
   border: 0;
   pointer-events: none;
 }
