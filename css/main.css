@@ -1100,11 +1100,12 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .woven-cover {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  container-type: size;
   background:
     radial-gradient(
       ellipse 90% 95% at 50% 42%,
@@ -1130,11 +1131,33 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   pointer-events: none;
 }
 
-.woven-cover__phone {
+.woven-cover .woven-cover__phone {
   position: relative;
   z-index: 1;
-  width: clamp(7.25rem, 34%, 10.75rem);
+  /* Top of the phone through just below two-thirds, scaled to the card height. */
+  --woven-cover-visible: 0.76;
+  width: calc(100cqh / var(--woven-cover-visible) * 418 / 850);
+  height: calc(100cqh / var(--woven-cover-visible));
+  max-width: none;
+  flex: 0 0 auto;
   filter: drop-shadow(0 18px 36px rgba(52, 54, 120, 0.22));
+}
+
+.woven-cover .woven-cover__phone .case-device-video__frame {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.woven-cover .woven-cover__phone .case-device-video__screen {
+  background: #fff;
+}
+
+/* The recording starts at the page title, so drop it below the Dynamic Island. */
+.woven-cover .woven-cover__phone .case-device-video__media {
+  object-fit: cover;
+  object-position: center top;
+  transform: translateY(6%);
 }
 
 .work-card__caption {
