@@ -1103,11 +1103,12 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .woven-cover {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  container-type: size;
   background: #ffffff;
 }
 
@@ -1125,10 +1126,14 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   position: relative;
   z-index: 1;
   display: block;
-  height: 88%;
+  /* Top of the recording through just below two-thirds fills the card height. */
+  --woven-cover-visible: 0.7;
+  height: calc(100cqh / var(--woven-cover-visible));
   width: auto;
-  max-width: 100%;
+  max-width: none;
+  flex: 0 0 auto;
   object-fit: contain;
+  object-position: center top;
   background: transparent;
   border: 0;
   pointer-events: none;
