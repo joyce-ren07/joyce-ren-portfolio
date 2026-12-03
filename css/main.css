@@ -2308,7 +2308,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 }
 
 .portfolio-page main > .section {
-  padding-top: calc(var(--case-topbar-height) * 0.35 + var(--space-lg));
+  padding-top: calc(var(--case-topbar-height) * 0.35 + var(--space-lg) - 1.5rem);
 }
 
 .about-main {
