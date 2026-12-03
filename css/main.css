@@ -1116,7 +1116,8 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   background: #ffffff;
 }
 
-/* Round blooms in the side margins, stacked so the falloff stays soft.
+/* Round blooms in opposite corners, stacked so the falloff stays soft.
+   The top-right bloom is larger; the bottom-left bloom is smaller.
    They stay above both videos and the white fade, and stop before the
    recording so the screen edges stay solid. */
 .woven-cover::before,
@@ -1131,13 +1132,13 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .woven-cover::before {
   background:
     radial-gradient(
-      ellipse 46% 74% at -6% 50%,
+      ellipse 54% 82% at 108% -8%,
       rgba(92, 94, 177, 0.11) 0%,
       rgba(92, 94, 177, 0.045) 34%,
       rgba(92, 94, 177, 0) 70%
     ),
     radial-gradient(
-      ellipse 46% 74% at 106% 50%,
+      ellipse 32% 46% at -8% 108%,
       rgba(92, 94, 177, 0.11) 0%,
       rgba(92, 94, 177, 0.045) 34%,
       rgba(92, 94, 177, 0) 70%
@@ -1147,13 +1148,13 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .woven-cover::after {
   background:
     radial-gradient(
-      ellipse 28% 45% at 0% 50%,
+      ellipse 36% 56% at 102% 0%,
       rgba(92, 94, 177, 0.3) 0%,
       rgba(92, 94, 177, 0.1) 36%,
       rgba(92, 94, 177, 0) 74%
     ),
     radial-gradient(
-      ellipse 28% 45% at 100% 50%,
+      ellipse 20% 30% at 0% 100%,
       rgba(92, 94, 177, 0.3) 0%,
       rgba(92, 94, 177, 0.1) 36%,
       rgba(92, 94, 177, 0) 74%
