@@ -1285,8 +1285,19 @@
     prepare(logo);
     prepare(flow);
     flow.loop = true;
+    logo.playbackRate = 1;
+
+    const demoRate = Number(flow.getAttribute("data-playback-rate"));
+    const applyDemoRate = () => {
+      if (!Number.isFinite(demoRate) || demoRate <= 0) return;
+      flow.playbackRate = demoRate;
+    };
+    applyDemoRate();
+    flow.addEventListener("loadedmetadata", applyDemoRate);
+    flow.addEventListener("play", applyDemoRate);
 
     const play = (video) => {
+      if (video === flow) applyDemoRate();
       const attempt = video.play();
       if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
     };
