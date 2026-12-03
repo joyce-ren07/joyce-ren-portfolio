@@ -1006,6 +1006,9 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .work-card__image .case-device-video__media::-webkit-media-controls,
 .work-card__image .case-device-video__media::-webkit-media-controls-enclosure,
 .work-card__image .case-device-video__media::-webkit-media-controls-start-playback-button,
+.woven-cover__video::-webkit-media-controls,
+.woven-cover__video::-webkit-media-controls-enclosure,
+.woven-cover__video::-webkit-media-controls-start-playback-button,
 .case-hero-image--video::-webkit-media-controls,
 .case-hero-image--video::-webkit-media-controls-enclosure,
 .case-hero-image--video::-webkit-media-controls-start-playback-button {
@@ -1100,64 +1103,35 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .woven-cover {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  container-type: size;
-  background:
-    radial-gradient(
-      ellipse 90% 95% at 50% 42%,
-      #5c5eb1 0%,
-      #9596cb 22%,
-      #c1c2e1 46%,
-      #e1e2f2 68%,
-      #ffffff 84%,
-      #ffffff 100%
-    );
+  background: #ffffff;
 }
 
 .woven-cover::before {
   content: "";
   position: absolute;
-  inset: -15%;
-  background: radial-gradient(
-    circle at 50% 40%,
-    rgba(92, 94, 177, 0.34) 0%,
-    rgba(92, 94, 177, 0.12) 30%,
-    transparent 54%
-  );
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 78% at 0% 50%, rgba(92, 94, 177, 0.55) 0%, rgba(92, 94, 177, 0) 72%),
+    radial-gradient(ellipse 46% 78% at 100% 50%, rgba(92, 94, 177, 0.55) 0%, rgba(92, 94, 177, 0) 72%);
   pointer-events: none;
 }
 
-.woven-cover .woven-cover__phone {
+.woven-cover__video {
   position: relative;
   z-index: 1;
-  /* Top of the phone through just below two-thirds, scaled to the card height. */
-  --woven-cover-visible: 0.76;
-  width: calc(100cqh / var(--woven-cover-visible) * 418 / 850);
-  height: calc(100cqh / var(--woven-cover-visible));
-  max-width: none;
-  flex: 0 0 auto;
-  filter: drop-shadow(0 18px 36px rgba(52, 54, 120, 0.22));
-}
-
-.woven-cover .woven-cover__phone .case-device-video__frame {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-}
-
-.woven-cover .woven-cover__phone .case-device-video__screen {
-  background: #fff;
-}
-
-/* The recording starts at the page title, so drop it below the Dynamic Island. */
-.woven-cover .woven-cover__phone .case-device-video__media {
-  object-fit: cover;
-  object-position: center top;
-  transform: translateY(6%);
+  display: block;
+  height: 88%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
 }
 
 .work-card__caption {
