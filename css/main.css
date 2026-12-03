@@ -1112,14 +1112,52 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   background: #ffffff;
 }
 
-.woven-cover::before {
+/* Side color sits above the recording. Two stacked washes: a faint one that
+   crosses the video edge, and a stronger one that stays at the outer edge.
+   The ellipses are taller than the card so the fade has no oval rim. */
+.woven-cover::before,
+.woven-cover::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 46% 78% at 0% 50%, rgba(92, 94, 177, 0.55) 0%, rgba(92, 94, 177, 0) 72%),
-    radial-gradient(ellipse 46% 78% at 100% 50%, rgba(92, 94, 177, 0.55) 0%, rgba(92, 94, 177, 0) 72%);
+  z-index: 2;
   pointer-events: none;
+}
+
+.woven-cover::before {
+  background:
+    radial-gradient(
+      ellipse 84% 250% at -14% 50%,
+      rgba(92, 94, 177, 0.09) 0%,
+      rgba(92, 94, 177, 0.04) 30%,
+      rgba(92, 94, 177, 0.018) 55%,
+      rgba(92, 94, 177, 0.006) 78%,
+      rgba(92, 94, 177, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 84% 250% at 114% 50%,
+      rgba(92, 94, 177, 0.09) 0%,
+      rgba(92, 94, 177, 0.04) 30%,
+      rgba(92, 94, 177, 0.018) 55%,
+      rgba(92, 94, 177, 0.006) 78%,
+      rgba(92, 94, 177, 0) 100%
+    );
+}
+
+.woven-cover::after {
+  background:
+    radial-gradient(
+      ellipse 20% 230% at -1% 50%,
+      rgba(92, 94, 177, 0.22) 0%,
+      rgba(92, 94, 177, 0.07) 40%,
+      rgba(92, 94, 177, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 20% 230% at 101% 50%,
+      rgba(92, 94, 177, 0.22) 0%,
+      rgba(92, 94, 177, 0.07) 40%,
+      rgba(92, 94, 177, 0) 100%
+    );
 }
 
 .woven-cover__video {
@@ -1137,6 +1175,15 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   background: transparent;
   border: 0;
   pointer-events: none;
+  /* Dissolve the recording into the card so its rectangle has no edge. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .work-card__caption {
