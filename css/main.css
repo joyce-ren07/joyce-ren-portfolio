@@ -1112,8 +1112,9 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   background: #ffffff;
 }
 
-/* Round blooms in the side margins, stacked so the falloff stays soft.
-   They stop before the recording, so the screen edges stay solid. */
+/* Two pairs in the margins, stacked so the falloff stays soft.
+   The horizontal pair stays at mid-height. The diagonal pair sits in the
+   corners and is a little larger. Both fade out before the recording. */
 .woven-cover::before,
 .woven-cover::after {
   content: "";
@@ -1126,32 +1127,80 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .woven-cover::before {
   background:
     radial-gradient(
-      ellipse 54% 87% at -4% 50%,
-      rgba(92, 94, 177, 0.15) 0%,
-      rgba(92, 94, 177, 0.06) 36%,
-      rgba(92, 94, 177, 0) 72%
+      ellipse 46% 74% at -6% 50%,
+      rgba(92, 94, 177, 0.11) 0%,
+      rgba(92, 94, 177, 0.045) 34%,
+      rgba(92, 94, 177, 0) 70%
     ),
     radial-gradient(
-      ellipse 54% 87% at 104% 50%,
-      rgba(92, 94, 177, 0.15) 0%,
+      ellipse 46% 74% at 106% 50%,
+      rgba(92, 94, 177, 0.11) 0%,
+      rgba(92, 94, 177, 0.045) 34%,
+      rgba(92, 94, 177, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 44% 70% at -2% -4%,
+      rgba(92, 94, 177, 0.16) 0%,
       rgba(92, 94, 177, 0.06) 36%,
-      rgba(92, 94, 177, 0) 72%
+      rgba(92, 94, 177, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 44% 70% at 102% -4%,
+      rgba(92, 94, 177, 0.16) 0%,
+      rgba(92, 94, 177, 0.06) 36%,
+      rgba(92, 94, 177, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 44% 70% at -2% 104%,
+      rgba(92, 94, 177, 0.16) 0%,
+      rgba(92, 94, 177, 0.06) 36%,
+      rgba(92, 94, 177, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 44% 70% at 102% 104%,
+      rgba(92, 94, 177, 0.16) 0%,
+      rgba(92, 94, 177, 0.06) 36%,
+      rgba(92, 94, 177, 0) 70%
     );
 }
 
 .woven-cover::after {
   background:
     radial-gradient(
-      ellipse 34% 55% at 1% 50%,
-      rgba(92, 94, 177, 0.4) 0%,
-      rgba(92, 94, 177, 0.14) 38%,
-      rgba(92, 94, 177, 0) 76%
+      ellipse 28% 45% at 0% 50%,
+      rgba(92, 94, 177, 0.3) 0%,
+      rgba(92, 94, 177, 0.1) 36%,
+      rgba(92, 94, 177, 0) 74%
     ),
     radial-gradient(
-      ellipse 34% 55% at 99% 50%,
-      rgba(92, 94, 177, 0.4) 0%,
-      rgba(92, 94, 177, 0.14) 38%,
-      rgba(92, 94, 177, 0) 76%
+      ellipse 28% 45% at 100% 50%,
+      rgba(92, 94, 177, 0.3) 0%,
+      rgba(92, 94, 177, 0.1) 36%,
+      rgba(92, 94, 177, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 36% 58% at 0% 0%,
+      rgba(92, 94, 177, 0.42) 0%,
+      rgba(92, 94, 177, 0.15) 38%,
+      rgba(92, 94, 177, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 36% 58% at 100% 0%,
+      rgba(92, 94, 177, 0.42) 0%,
+      rgba(92, 94, 177, 0.15) 38%,
+      rgba(92, 94, 177, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 36% 58% at 0% 100%,
+      rgba(92, 94, 177, 0.42) 0%,
+      rgba(92, 94, 177, 0.15) 38%,
+      rgba(92, 94, 177, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 36% 58% at 100% 100%,
+      rgba(92, 94, 177, 0.42) 0%,
+      rgba(92, 94, 177, 0.15) 38%,
+      rgba(92, 94, 177, 0) 74%
     );
 }
 
