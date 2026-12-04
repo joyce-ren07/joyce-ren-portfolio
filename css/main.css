@@ -13737,7 +13737,8 @@ html.has-site-cursor * {
   opacity: 1;
 }
 
-/* Over Woven, the glow dot grows into the Prototype pill and follows the pointer. */
+/* Over Woven, the glow dot grows into the Prototype pill and follows the pointer.
+   It shrinks as soon as the pointer leaves the card, including while scrolling. */
 .site-cursor__pill {
   position: absolute;
   left: 50%;
