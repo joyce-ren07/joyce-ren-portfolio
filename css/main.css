@@ -1119,15 +1119,14 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
     border-color 0.32s ease;
 }
 
-.work-card:hover .work-card__prototype,
-.work-card:focus-within .work-card__prototype {
+.work-card:hover .work-card__prototype {
   opacity: 1;
   color: var(--nav-glow-hover);
   border-color: rgba(255, 198, 145, 0.42);
   transform: translate(-50%, -50%);
 }
 
-@media (hover: none) {
+@media (hover: none) and (pointer: coarse) {
   .work-card__prototype {
     opacity: 1;
     transform: translate(-50%, -50%);
@@ -1136,8 +1135,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 
 @media (prefers-reduced-motion: reduce) {
   .work-card__prototype,
-  .work-card:hover .work-card__prototype,
-  .work-card:focus-within .work-card__prototype {
+  .work-card:hover .work-card__prototype {
     transform: translate(-50%, -50%);
     transition: opacity 0.38s ease, color 0.32s ease, border-color 0.32s ease;
   }
@@ -13787,8 +13785,11 @@ html.has-site-cursor * {
   opacity: 0;
 }
 
-/* The dot is the pill on a fine pointer, so the card doesn't also show one. */
-html.has-site-cursor .work-card:hover .work-card__prototype {
+/* The dot is the pill on a fine pointer, so the centered card pill stays hidden,
+   including after the link is focused and the pointer has left. */
+html.has-site-cursor .work-card__prototype,
+html.has-site-cursor .work-card:hover .work-card__prototype,
+html.has-site-cursor .work-card:focus-within .work-card__prototype {
   opacity: 0;
 }
 
