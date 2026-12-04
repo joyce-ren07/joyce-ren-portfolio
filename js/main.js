@@ -19,7 +19,8 @@
       cursor.className = "site-cursor";
       cursor.setAttribute("aria-hidden", "true");
       cursor.innerHTML =
-        '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span>';
+        '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span><span class="site-cursor__pill"></span>';
+      const pill = cursor.querySelector(".site-cursor__pill");
       document.body.appendChild(cursor);
       document.documentElement.classList.add("has-site-cursor");
 
@@ -80,6 +81,9 @@
         visible: false,
         hot: false,
         hotOffTimer: 0,
+        prototype: false,
+        prototypeLabel: "",
+        prototypeOffTimer: 0,
         raf: 0,
       };
 
@@ -126,6 +130,50 @@
         return Boolean(target.closest(interactiveSelector));
       };
 
+      const prototypeLabelFor = (target) => {
+        if (!(target instanceof Element)) return "";
+        const host = target.closest("[data-cursor-label]");
+        return host ? host.getAttribute("data-cursor-label") || "" : "";
+      };
+
+      const setPrototype = (target, immediate = false) => {
+        const label = prototypeLabelFor(target);
+        if (label) {
+          if (state.prototypeOffTimer) {
+            window.clearTimeout(state.prototypeOffTimer);
+            state.prototypeOffTimer = 0;
+          }
+          if (state.prototypeLabel !== label) {
+            state.prototypeLabel = label;
+            pill.textContent = label;
+          }
+          if (state.prototype) return;
+          state.prototype = true;
+          cursor.classList.add("is-prototype");
+          return;
+        }
+
+        if (!state.prototype) return;
+        const clear = () => {
+          state.prototype = false;
+          state.prototypeLabel = "";
+          cursor.classList.remove("is-prototype");
+        };
+        if (immediate) {
+          if (state.prototypeOffTimer) {
+            window.clearTimeout(state.prototypeOffTimer);
+            state.prototypeOffTimer = 0;
+          }
+          clear();
+          return;
+        }
+        if (state.prototypeOffTimer) return;
+        state.prototypeOffTimer = window.setTimeout(() => {
+          state.prototypeOffTimer = 0;
+          clear();
+        }, 60);
+      };
+
       const placeCursor = (x, y) => {
         cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       };
@@ -148,21 +196,25 @@
         }
         setVisible(true);
         setHot(isInteractiveTarget(event.target));
+        setPrototype(event.target);
       };
 
       const onPointerOver = (event) => {
         if (event.pointerType === "touch") return;
         setHot(isInteractiveTarget(event.target));
+        setPrototype(event.target);
       };
 
       const onPointerDown = (event) => {
         if (event.pointerType === "touch") return;
         setHot(isInteractiveTarget(event.target));
+        setPrototype(event.target);
       };
 
       const onPointerLeave = () => {
         setVisible(false);
         setHot(false, true);
+        setPrototype(null, true);
       };
 
       window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -175,6 +227,7 @@
       if (seedEvent) {
         setVisible(true);
         setHot(isInteractiveTarget(seedEvent.target));
+        setPrototype(seedEvent.target);
       }
 
       state.raf = requestAnimationFrame(render);

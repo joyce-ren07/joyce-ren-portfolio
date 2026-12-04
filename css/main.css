@@ -13710,6 +13710,7 @@ html.has-site-cursor * {
     0 0 12px var(--nav-glow-mid),
     0 0 28px var(--nav-glow-soft);
   filter: blur(4px);
+  transition: opacity 0.2s ease;
 }
 
 /* White core fades in only; keeps the amber envelope consistent. */
@@ -13735,9 +13736,60 @@ html.has-site-cursor * {
   opacity: 1;
 }
 
+/* Over Woven, the glow dot grows into the Prototype pill and follows the pointer. */
+.site-cursor__pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 198, 145, 0.42);
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.045);
+  color: var(--nav-glow-hover);
+  font-family: var(--font-sans);
+  font-size: var(--text-tertiary-size);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  transform-origin: center center;
+  transition:
+    opacity 0.22s ease,
+    transform 0.32s ease;
+}
+
+.site-cursor.is-prototype .site-cursor__pill {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.site-cursor.is-prototype .site-cursor__glow,
+.site-cursor.is-prototype .site-cursor__core {
+  opacity: 0;
+}
+
+/* The dot is the pill on a fine pointer, so the card doesn't also show one. */
+html.has-site-cursor .work-card:hover .work-card__prototype {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-cursor,
-  .site-cursor__core {
+  .site-cursor__core,
+  .site-cursor__pill {
     transition: opacity 0.15s ease;
+  }
+
+  .site-cursor__pill,
+  .site-cursor.is-prototype .site-cursor__pill {
+    transform: translate(-50%, -50%) scale(1);
   }
 }
