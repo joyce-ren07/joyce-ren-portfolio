@@ -19,8 +19,8 @@
       cursor.className = "site-cursor";
       cursor.setAttribute("aria-hidden", "true");
       cursor.innerHTML =
-        '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span><span class="site-cursor__pill"></span>';
-      const pill = cursor.querySelector(".site-cursor__pill");
+        '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span><span class="site-cursor__pill"><span class="site-cursor__pill-label"></span><svg class="site-cursor__pill-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 17.5 17.5 6.5M17.5 6.5H9.5M17.5 6.5V14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      const pillLabel = cursor.querySelector(".site-cursor__pill-label");
       document.body.appendChild(cursor);
       document.documentElement.classList.add("has-site-cursor");
 
@@ -145,7 +145,7 @@
           }
           if (state.prototypeLabel !== label) {
             state.prototypeLabel = label;
-            pill.textContent = label;
+            pillLabel.textContent = label;
           }
           if (state.prototype) return;
           state.prototype = true;
