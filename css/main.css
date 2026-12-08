@@ -484,13 +484,67 @@ p {
 }
 
 .lamp-hero__intro .lamp-hero__tagline {
+  position: relative;
   opacity: 0;
-  filter: blur(18px);
+  filter: none;
   transform: translateY(-0.75rem);
   transition:
     opacity 0.32s ease,
-    filter 0.32s ease,
     transform 0.32s ease;
+}
+
+/* Same blur-fade as the about photo row. A soft copy sits under a sharp copy,
+   and the mask travels left to right so the line comes into focus in one sweep. */
+.lamp-hero__tagline-soft,
+.lamp-hero__tagline-sharp {
+  display: block;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  transition:
+    -webkit-mask-position 0.32s ease,
+    mask-position 0.32s ease;
+}
+
+.lamp-hero__tagline-soft {
+  filter: blur(10px);
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    #000 52%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    #000 52%,
+    #000 100%
+  );
+}
+
+.lamp-hero__tagline-sharp {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 40%,
+    transparent 52%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 40%,
+    transparent 52%,
+    transparent 100%
+  );
 }
 
 .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__name {
@@ -504,9 +558,17 @@ p {
   transform: translateY(0);
   transition:
     opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.95s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.88s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: 0.11s;
+}
+
+.portfolio-page.lamp-is-lit .lamp-hero__tagline-soft,
+.portfolio-page.lamp-is-lit .lamp-hero__tagline-sharp {
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
+  transition:
+    -webkit-mask-position 1.35s linear 0.11s,
+    mask-position 1.35s linear 0.11s;
 }
 
 .lamp-hero__intro .lamp-hero__name {
@@ -595,10 +657,25 @@ p {
   .lamp-hero__intro,
   .lamp-hero__intro .lamp-hero__name,
   .lamp-hero__intro .lamp-hero__tagline,
+  .lamp-hero__tagline-soft,
+  .lamp-hero__tagline-sharp,
   .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__name,
-  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline {
+  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline,
+  .portfolio-page.lamp-is-lit .lamp-hero__tagline-soft,
+  .portfolio-page.lamp-is-lit .lamp-hero__tagline-sharp {
     filter: none;
     transition: none;
+  }
+
+  .lamp-hero__tagline-soft {
+    display: none;
+  }
+
+  .lamp-hero__tagline-sharp,
+  .portfolio-page.lamp-is-lit .lamp-hero__tagline-sharp {
+    position: static;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .lamp-hero__intro {
