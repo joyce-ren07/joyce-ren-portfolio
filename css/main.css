@@ -4484,8 +4484,9 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
       0;
   }
 
+  /* Section jump links stay on desktop only. */
   .case-sidebar {
-    display: flex;
+    display: none;
   }
 
   .case-content {
