@@ -19,8 +19,7 @@
       cursor.className = "site-cursor";
       cursor.setAttribute("aria-hidden", "true");
       cursor.innerHTML =
-        '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span><span class="site-cursor__pill"><span class="site-cursor__pill-label"></span><svg class="site-cursor__pill-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 17.5 17.5 6.5M17.5 6.5H9.5M17.5 6.5V14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-      const pillLabel = cursor.querySelector(".site-cursor__pill-label");
+        '<span class="site-cursor__glow"></span><span class="site-cursor__core"></span>';
       document.body.appendChild(cursor);
       document.documentElement.classList.add("has-site-cursor");
 
@@ -81,9 +80,6 @@
         visible: false,
         hot: false,
         hotOffTimer: 0,
-        prototype: false,
-        prototypeLabel: "",
-        prototypeHost: null,
         raf: 0,
       };
 
@@ -130,60 +126,11 @@
         return Boolean(target.closest(interactiveSelector));
       };
 
-      const pointerInsideHost = (host, x, y) => {
-        const rect = host.getBoundingClientRect();
-        return x >= rect.left && x < rect.right && y >= rect.top && y < rect.bottom;
-      };
-
-      // The pill belongs to the card's border box. The caption hangs below that
-      // box, so leaving the rounded rectangle drops the label even though the
-      // caption is still inside the article.
-      const prototypeHostFor = (target) => {
-        if (!(target instanceof Element)) return null;
-        const host = target.closest("[data-cursor-label]");
-        if (!host || !pointerInsideHost(host, state.targetX, state.targetY)) return null;
-        return host;
-      };
-
-      const clearPrototype = () => {
-        if (!state.prototype) return;
-        state.prototype = false;
-        state.prototypeLabel = "";
-        state.prototypeHost = null;
-        cursor.classList.remove("is-prototype");
-      };
-
-      const setPrototype = (target) => {
-        const host = prototypeHostFor(target);
-        const label = host ? host.getAttribute("data-cursor-label") || "" : "";
-        if (!host || !label) {
-          clearPrototype();
-          return;
-        }
-        state.prototypeHost = host;
-        if (state.prototypeLabel !== label) {
-          state.prototypeLabel = label;
-          pillLabel.textContent = label;
-        }
-        if (state.prototype) return;
-        state.prototype = true;
-        cursor.classList.add("is-prototype");
-      };
-
       const placeCursor = (x, y) => {
         cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       };
 
       const render = () => {
-        // Scrolling moves the card under a stationary pointer and does not
-        // always emit a pointermove. Shrink on the frame the pointer leaves.
-        if (
-          state.prototypeHost &&
-          !pointerInsideHost(state.prototypeHost, state.targetX, state.targetY)
-        ) {
-          clearPrototype();
-        }
-
         const ease = reducedMotion ? 1 : 0.55;
         state.x += (state.targetX - state.x) * ease;
         state.y += (state.targetY - state.y) * ease;
@@ -192,22 +139,12 @@
       };
 
       const syncHoverFromPointer = () => {
-        if (!state.visible) {
-          clearPrototype();
-          return;
-        }
+        if (!state.visible) return;
         const hit = document.elementFromPoint(state.targetX, state.targetY);
         const target = hit instanceof Element ? hit : null;
         // A null hit during a scroll frame is not proof the pointer left.
-        if (
-          !target &&
-          state.prototypeHost &&
-          pointerInsideHost(state.prototypeHost, state.targetX, state.targetY)
-        ) {
-          return;
-        }
+        if (!target) return;
         setHot(isInteractiveTarget(target));
-        setPrototype(target);
       };
 
       let hoverSyncRaf = 0;
@@ -229,7 +166,6 @@
         }
         setVisible(true);
         setHot(isInteractiveTarget(event.target));
-        setPrototype(event.target);
       };
 
       const onPointerOver = (event) => {
@@ -237,7 +173,6 @@
         state.targetX = event.clientX;
         state.targetY = event.clientY;
         setHot(isInteractiveTarget(event.target));
-        setPrototype(event.target);
       };
 
       const onPointerDown = (event) => {
@@ -245,13 +180,11 @@
         state.targetX = event.clientX;
         state.targetY = event.clientY;
         setHot(isInteractiveTarget(event.target));
-        setPrototype(event.target);
       };
 
       const onPointerLeave = () => {
         setVisible(false);
         setHot(false, true);
-        setPrototype(null);
       };
 
       window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -268,7 +201,6 @@
       if (seedEvent) {
         setVisible(true);
         setHot(isInteractiveTarget(seedEvent.target));
-        setPrototype(seedEvent.target);
       }
 
       state.raf = requestAnimationFrame(render);
