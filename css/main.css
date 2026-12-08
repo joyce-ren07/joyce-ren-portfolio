@@ -3538,7 +3538,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 
   .nav-toggle:hover,
   .nav-toggle:focus-visible {
-    color: #5a5a5a;
+    color: var(--text-tertiary-color);
     border-color: #d0d0d0;
   }
 
@@ -13982,12 +13982,12 @@ html.is-nav-open {
     min-height: 44px;
     padding: 0 0.9rem;
     border-radius: 999px;
-    color: #514946;
+    color: var(--text-tertiary-color);
   }
 
   .case-sidebar__link.is-active {
     background: #f3eeea;
-    color: #2c2725;
+    color: var(--text-tertiary-color);
     font-weight: 600;
   }
 
@@ -14010,22 +14010,6 @@ html.is-nav-open {
     --case-secondary-size: 28px;
     --case-section-gap: 104px;
     --case-subsection-gap: 64px;
-    --text-tertiary-color: #655c59;
-    --case-text: #655c59;
-    --case-heading: #514946;
-    color: #655c59;
-  }
-
-  .case-study-page :is(
-    .case-section-heading,
-    .case-intro-header__title,
-    .case-subheading,
-    .case-subheading--large,
-    .case-feature-row__title,
-    .case-pillar__title,
-    .case-stat__value
-  ) {
-    color: #514946;
   }
 
   .case-study-page--autoinvent .case-callout--outline {
@@ -14053,7 +14037,7 @@ html.is-nav-open {
     min-height: 44px;
     min-width: 44px;
     padding: 0.5rem 0.95rem;
-    color: #514946;
+    color: var(--text-tertiary-color);
     border-color: #d5cec9;
     background: rgba(255, 255, 255, 0.92);
   }
@@ -14083,7 +14067,7 @@ html.is-nav-open {
     align-items: center;
     min-height: 44px;
     padding: 0.65rem 0.85rem;
-    color: #514946;
+    color: var(--text-tertiary-color);
     text-shadow: none;
     border-radius: 0.75rem;
   }
@@ -14092,7 +14076,7 @@ html.is-nav-open {
   .case-topbar__nav.is-open a:focus-visible,
   .site-nav.is-open a:hover,
   .site-nav.is-open a:focus-visible {
-    color: #2c2725;
+    color: var(--text-tertiary-color);
     background: #f6f1ee;
   }
 
@@ -14110,7 +14094,7 @@ html.is-nav-open {
     justify-content: center;
     min-height: 44px;
     padding: 0.5rem 1rem;
-    color: #514946;
+    color: var(--text-tertiary-color);
   }
 
   .case-block--intro .case-details {
