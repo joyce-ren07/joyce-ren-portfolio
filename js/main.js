@@ -321,13 +321,40 @@
   const nav = document.querySelector(".site-nav") || document.querySelector(".case-topbar__nav");
 
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("is-open");
+    const setMenuOpen = (isOpen) => {
+      nav.classList.toggle("is-open", isOpen);
       toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      toggle.textContent = isOpen ? "Close" : "Menu";
+      document.documentElement.classList.toggle("is-nav-open", isOpen);
       const topbarEl = document.querySelector(".case-topbar");
-      if (topbarEl && isOpen) {
-        topbarEl.classList.remove("is-hidden");
-      }
+      if (topbarEl && isOpen) topbarEl.classList.remove("is-hidden");
+    };
+
+    setMenuOpen(false);
+
+    toggle.addEventListener("click", () => {
+      setMenuOpen(!nav.classList.contains("is-open"));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (nav.classList.contains("is-open")) setMenuOpen(false);
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
+      setMenuOpen(false);
+      toggle.focus();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!nav.classList.contains("is-open")) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (nav.contains(target) || toggle.contains(target)) return;
+      setMenuOpen(false);
     });
   }
 
@@ -373,7 +400,9 @@
         const y = window.scrollY || 0;
         const delta = y - lastY;
 
-        if (menuOpen() || y < 24) {
+        const stickySectionNav = window.matchMedia("(max-width: 1150px)").matches;
+
+        if (stickySectionNav || menuOpen() || y < 24) {
           setHidden(false);
         } else if (delta > 6 && y > 64) {
           setHidden(true);
@@ -945,20 +974,58 @@
       })
       .filter(Boolean);
 
+    let currentId = "";
+
     const setActive = (id) => {
+      if (currentId === id) return;
+      currentId = id;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
       links.forEach((link) => {
         const isActive = link.getAttribute("href") === `#${id}`;
         link.classList.toggle("is-active", isActive);
-        if (isActive) link.setAttribute("aria-current", "true");
+        if (isActive) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
+
+        if (isActive && sidebar.scrollWidth > sidebar.clientWidth + 1) {
+          const targetLeft = link.offsetLeft - (sidebar.clientWidth - link.offsetWidth) / 2;
+          sidebar.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        }
       });
     };
 
-    if (sections.length && "IntersectionObserver" in window) {
+    let scrollLock = false;
+    let scrollGen = 0;
+
+    const sectionAtMarker = () => {
+      const sticky = window.matchMedia("(max-width: 1150px)").matches;
+      const line = sticky
+        ? sidebar.getBoundingClientRect().bottom + 12
+        : window.innerHeight * 0.33;
+      let current = sections[0].section.id;
+      sections.forEach(({ section }) => {
+        if (section.getBoundingClientRect().top <= line) current = section.id;
+      });
+      return current;
+    };
+
+    const syncFromScroll = () => {
+      if (scrollLock || !sections.length) return;
+      setActive(sectionAtMarker());
+    };
+
+    if (sections.length && window.matchMedia("(max-width: 1150px)").matches) {
+      window.addEventListener("scroll", syncFromScroll, { passive: true });
+      syncFromScroll();
+    } else if (sections.length && "IntersectionObserver" in window) {
       const visible = new Map();
 
       const observer = new IntersectionObserver(
         (entries) => {
+          if (scrollLock) return;
           entries.forEach((entry) => {
             visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
           });
@@ -991,8 +1058,24 @@
         const target = id ? document.getElementById(id) : null;
         if (!target) return;
         e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const gen = ++scrollGen;
+        scrollLock = true;
+        currentId = "";
         setActive(id);
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+
+        let releaseTimer = 0;
+        const release = () => {
+          if (gen !== scrollGen || !scrollLock) return;
+          scrollLock = false;
+          window.clearTimeout(releaseTimer);
+          syncFromScroll();
+        };
+        if ("onscrollend" in window) {
+          window.addEventListener("scrollend", release, { once: true });
+        }
+        releaseTimer = window.setTimeout(release, reduceMotion ? 80 : 1200);
       });
     });
   }
