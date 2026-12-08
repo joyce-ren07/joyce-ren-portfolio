@@ -47,7 +47,9 @@ The live domain [joyceren.com](https://joyceren.com) is a **Vercel production** 
   - Title **64px** (`--text-title-size`)
   - Subheading / secondary **32px** (`--text-secondary-size`)
   - Tertiary / body **16px** (`--text-tertiary-size`)
+  - The same roles scale down at ≤1100px and ≤700px (see `DESIGN.md`)
 - Spacing scale (also in `DESIGN.md`):
   - Section gap **180px** (`--case-section-gap`)
   - Subsection gap **120px** (`--case-subsection-gap`)
+  - Narrow screens use the smaller gaps in `DESIGN.md`
 - Remove the Reflection section from the template if you don't need it

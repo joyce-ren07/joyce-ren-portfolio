@@ -39,3 +39,14 @@ On `.case-study-page`:
 - **Subsection gap (120px):** space between subsections within a section (e.g. Surveys & Interviews → Social Listening → Market Analysis; feature rows; process subheads)
 
 Defined on `.case-study-page` in `css/main.css`.
+
+### Small screens
+
+The same roles, scaled so a phone can show a heading and the copy under it without a full viewport of empty space. Tertiary / body stays 16px.
+
+| Breakpoint | Title | Secondary | Section gap | Subsection gap |
+| --- | --- | --- | --- | --- |
+| ≤1100px | **48px** | **28px** | **104px** | **64px** |
+| ≤700px | **40px** | **24px** | **72px** | **40px** |
+
+Overrides live on `.case-study-page` in `css/main.css`. Desktop sizes above are unchanged.

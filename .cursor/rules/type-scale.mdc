@@ -17,3 +17,9 @@ Fixed sizes — source of truth in `css/main.css` (`:root`) and `DESIGN.md`:
 - **Subsection gap:** 120px (`--case-subsection-gap`) — between subsections within a section
 
 Use these roles for case-study and portfolio text. Do not invent alternate heading sizes.
+
+The same three roles scale down on small screens (still title / secondary / tertiary — not new roles). Source of truth: the mobile overrides on `.case-study-page` in `css/main.css`, documented in `DESIGN.md`.
+
+- **≤1100px:** title 48px, secondary 28px, section gap 104px, subsection gap 64px
+- **≤700px:** title 40px, secondary 24px, section gap 72px, subsection gap 40px
+- Tertiary / body stays 16px
