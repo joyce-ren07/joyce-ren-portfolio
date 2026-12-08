@@ -483,13 +483,23 @@ p {
   transition: color 0.32s ease;
 }
 
-.lamp-hero__intro .lamp-hero__tagline {
+.lamp-hero__filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Vertical blur is stronger than horizontal so the band fades at the
+   top and bottom instead of ending in a visible edge. The radius itself
+   is animated in main.js, in step with this opacity and rise. */
+.lamp-hero__intro .lamp-hero__tagline-text {
+  display: block;
   opacity: 0;
-  filter: blur(18px);
+  filter: url("#lamp-tagline-blur");
   transform: translateY(-0.75rem);
   transition:
     opacity 0.32s ease,
-    filter 0.32s ease,
     transform 0.32s ease;
 }
 
@@ -498,15 +508,13 @@ p {
   transition: color 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline {
+.portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline-text {
   opacity: 1;
-  filter: none;
   transform: translateY(0);
   transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.88s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: 0.11s;
+    opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.07s;
 }
 
 .lamp-hero__intro .lamp-hero__name {
@@ -595,8 +603,10 @@ p {
   .lamp-hero__intro,
   .lamp-hero__intro .lamp-hero__name,
   .lamp-hero__intro .lamp-hero__tagline,
+  .lamp-hero__intro .lamp-hero__tagline-text,
   .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__name,
-  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline {
+  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline,
+  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline-text {
     filter: none;
     transition: none;
   }
@@ -612,13 +622,13 @@ p {
     transform: none;
   }
 
-  .lamp-hero__intro .lamp-hero__tagline {
+  .lamp-hero__intro .lamp-hero__tagline-text {
     opacity: 0;
     filter: none;
     transform: none;
   }
 
-  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline {
+  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline-text {
     opacity: 1;
     filter: none;
     transform: none;

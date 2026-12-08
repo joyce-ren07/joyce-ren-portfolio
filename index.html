@@ -35,6 +35,11 @@
 
   <main>
     <section class="hero lamp-hero" id="intro" aria-label="Introduction">
+      <svg class="lamp-hero__filters" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="lamp-tagline-blur" x="-45%" y="-460%" width="190%" height="1020%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="18 38"></feGaussianBlur>
+        </filter>
+      </svg>
       <div class="lamp-hero__sticky">
         <div class="lamp-hero__stage">
           <div class="lamp-hero__halo" aria-hidden="true">
@@ -87,7 +92,7 @@
 
           <div class="lamp-hero__intro">
             <h1 class="lamp-hero__name">Joyce Ren</h1>
-            <p class="lamp-hero__tagline">designs to illuminate the human experience.</p>
+            <p class="lamp-hero__tagline"><span class="lamp-hero__tagline-text">designs to illuminate the human experience.</span></p>
           </div>
         </div>
       </div>
