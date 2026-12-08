@@ -490,17 +490,76 @@ p {
   overflow: hidden;
 }
 
-/* Vertical blur is stronger than horizontal so the band fades at the
-   top and bottom instead of ending in a visible edge. The radius itself
-   is animated in main.js, in step with this opacity and rise. */
-.lamp-hero__intro .lamp-hero__tagline-text {
-  display: block;
+.lamp-hero__intro .lamp-hero__tagline {
+  position: relative;
   opacity: 0;
-  filter: url("#lamp-tagline-blur");
+  filter: none;
   transform: translateY(-0.75rem);
   transition:
     opacity 0.32s ease,
     transform 0.32s ease;
+}
+
+/* Same blur-fade as the about photo row. A soft copy sits under a sharp copy,
+   and the mask travels left to right so the line comes into focus in one sweep. */
+.lamp-hero__tagline-soft,
+.lamp-hero__tagline-sharp {
+  display: block;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  transition:
+    -webkit-mask-position 0.32s ease,
+    mask-position 0.32s ease;
+}
+
+.lamp-hero__tagline-soft {
+  /* The sweep mask clips to this box, so the padding keeps the vertical blur inside it. */
+  padding-block: 4.25rem;
+  margin-block: -4.25rem;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    #000 52%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    #000 52%,
+    #000 100%
+  );
+}
+
+.lamp-hero__tagline-blur {
+  display: block;
+  filter: url("#lamp-tagline-blur");
+}
+
+.lamp-hero__tagline-sharp {
+  position: absolute;
+  inset: 0;
+  padding-block: 4.25rem;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 40%,
+    transparent 52%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 40%,
+    transparent 52%,
+    transparent 100%
+  );
 }
 
 .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__name {
@@ -508,13 +567,23 @@ p {
   transition: color 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline-text {
+.portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline {
   opacity: 1;
+  filter: none;
   transform: translateY(0);
   transition:
     opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: 0.07s;
+}
+
+.portfolio-page.lamp-is-lit .lamp-hero__tagline-soft,
+.portfolio-page.lamp-is-lit .lamp-hero__tagline-sharp {
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
+  transition:
+    -webkit-mask-position 0.97s linear 0.07s,
+    mask-position 0.97s linear 0.07s;
 }
 
 .lamp-hero__intro .lamp-hero__name {
@@ -603,12 +672,27 @@ p {
   .lamp-hero__intro,
   .lamp-hero__intro .lamp-hero__name,
   .lamp-hero__intro .lamp-hero__tagline,
-  .lamp-hero__intro .lamp-hero__tagline-text,
+  .lamp-hero__tagline-soft,
+  .lamp-hero__tagline-blur,
+  .lamp-hero__tagline-sharp,
   .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__name,
   .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline,
-  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline-text {
+  .portfolio-page.lamp-is-lit .lamp-hero__tagline-soft,
+  .portfolio-page.lamp-is-lit .lamp-hero__tagline-sharp {
     filter: none;
     transition: none;
+  }
+
+  .lamp-hero__tagline-soft {
+    display: none;
+  }
+
+  .lamp-hero__tagline-sharp,
+  .portfolio-page.lamp-is-lit .lamp-hero__tagline-sharp {
+    position: static;
+    padding-block: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .lamp-hero__intro {
@@ -622,13 +706,13 @@ p {
     transform: none;
   }
 
-  .lamp-hero__intro .lamp-hero__tagline-text {
+  .lamp-hero__intro .lamp-hero__tagline {
     opacity: 0;
     filter: none;
     transform: none;
   }
 
-  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline-text {
+  .portfolio-page.lamp-is-lit .lamp-hero__intro .lamp-hero__tagline {
     opacity: 1;
     filter: none;
     transform: none;
@@ -3471,7 +3555,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 
   .nav-toggle:hover,
   .nav-toggle:focus-visible {
-    color: #5a5a5a;
+    color: var(--text-tertiary-color);
     border-color: #d0d0d0;
   }
 
@@ -13915,12 +13999,12 @@ html.is-nav-open {
     min-height: 44px;
     padding: 0 0.9rem;
     border-radius: 999px;
-    color: #514946;
+    color: var(--text-tertiary-color);
   }
 
   .case-sidebar__link.is-active {
     background: #f3eeea;
-    color: #2c2725;
+    color: var(--text-tertiary-color);
     font-weight: 600;
   }
 
@@ -13943,22 +14027,6 @@ html.is-nav-open {
     --case-secondary-size: 28px;
     --case-section-gap: 104px;
     --case-subsection-gap: 64px;
-    --text-tertiary-color: #655c59;
-    --case-text: #655c59;
-    --case-heading: #514946;
-    color: #655c59;
-  }
-
-  .case-study-page :is(
-    .case-section-heading,
-    .case-intro-header__title,
-    .case-subheading,
-    .case-subheading--large,
-    .case-feature-row__title,
-    .case-pillar__title,
-    .case-stat__value
-  ) {
-    color: #514946;
   }
 
   .case-study-page--autoinvent .case-callout--outline {
@@ -13986,7 +14054,7 @@ html.is-nav-open {
     min-height: 44px;
     min-width: 44px;
     padding: 0.5rem 0.95rem;
-    color: #514946;
+    color: var(--text-tertiary-color);
     border-color: #d5cec9;
     background: rgba(255, 255, 255, 0.92);
   }
@@ -14016,7 +14084,7 @@ html.is-nav-open {
     align-items: center;
     min-height: 44px;
     padding: 0.65rem 0.85rem;
-    color: #514946;
+    color: var(--text-tertiary-color);
     text-shadow: none;
     border-radius: 0.75rem;
   }
@@ -14025,7 +14093,7 @@ html.is-nav-open {
   .case-topbar__nav.is-open a:focus-visible,
   .site-nav.is-open a:hover,
   .site-nav.is-open a:focus-visible {
-    color: #2c2725;
+    color: var(--text-tertiary-color);
     background: #f6f1ee;
   }
 
@@ -14043,7 +14111,7 @@ html.is-nav-open {
     justify-content: center;
     min-height: 44px;
     padding: 0.5rem 1rem;
-    color: #514946;
+    color: var(--text-tertiary-color);
   }
 
   .case-block--intro .case-details {

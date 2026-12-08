@@ -1926,78 +1926,10 @@
 
     const getScrollPower = () => (getScrolledPx() > SCROLL_ON_PX ? 1 : 0);
 
-    const taglineBlur = document.querySelector("#lamp-tagline-blur feGaussianBlur");
-    const taglineBlurSoft = [18, 38];
-    const taglineBlurSharp = [0, 0];
-    let taglineBlurNow = taglineBlurSoft.slice();
-    let taglineBlurLit = false;
-    let taglineBlurFrame = 0;
-    /* Matches the tagline's CSS ease so the vertical blur clears with the fade. */
-    const taglineBlurEase = (() => {
-      const x1 = 0.16;
-      const y1 = 1;
-      const x2 = 0.3;
-      const y2 = 1;
-      const cx = 3 * x1;
-      const bx = 3 * (x2 - x1) - cx;
-      const ax = 1 - cx - bx;
-      const cy = 3 * y1;
-      const by = 3 * (y2 - y1) - cy;
-      const ay = 1 - cy - by;
-      const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
-      const sampleY = (t) => ((ay * t + by) * t + cy) * t;
-      const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
-      return (x) => {
-        let t = x;
-        for (let i = 0; i < 5; i += 1) {
-          const dx = sampleX(t) - x;
-          if (Math.abs(dx) < 1e-4) break;
-          const slope = sampleDX(t);
-          if (Math.abs(slope) < 1e-5) break;
-          t = Math.min(1, Math.max(0, t - dx / slope));
-        }
-        return sampleY(Math.min(1, Math.max(0, t)));
-      };
-    })();
-
-    const setTaglineBlur = (x, y) => {
-      taglineBlurNow = [x, y];
-      if (taglineBlur) {
-        taglineBlur.setAttribute("stdDeviation", `${x.toFixed(2)} ${y.toFixed(2)}`);
-      }
-    };
-
-    const animateTaglineBlur = (lit) => {
-      if (!taglineBlur || reducedMotion || lit === taglineBlurLit) return;
-      taglineBlurLit = lit;
-      const from = taglineBlurNow.slice();
-      const to = lit ? taglineBlurSharp : taglineBlurSoft;
-      const duration = lit ? 680 : 320;
-      const delay = lit ? 70 : 0;
-      const ease = lit ? taglineBlurEase : (t) => t;
-      const start = performance.now() + delay;
-      window.cancelAnimationFrame(taglineBlurFrame);
-      const step = (now) => {
-        if (now < start) {
-          taglineBlurFrame = window.requestAnimationFrame(step);
-          return;
-        }
-        const t = Math.min(1, (now - start) / duration);
-        const eased = ease(t);
-        setTaglineBlur(
-          from[0] + (to[0] - from[0]) * eased,
-          from[1] + (to[1] - from[1]) * eased
-        );
-        if (t < 1) taglineBlurFrame = window.requestAnimationFrame(step);
-      };
-      taglineBlurFrame = window.requestAnimationFrame(step);
-    };
-
     const applyPower = (power) => {
       root.style.setProperty("--lamp-power", power.toFixed(3));
       const lit = power > 0.5;
       root.classList.toggle("lamp-is-lit", lit);
-      animateTaglineBlur(lit);
       if (lampPull) {
         lampPull.setAttribute("aria-pressed", lit ? "true" : "false");
         lampPull.setAttribute("aria-label", lit ? "Pull to return to the landing" : "Pull to light the lamp");
