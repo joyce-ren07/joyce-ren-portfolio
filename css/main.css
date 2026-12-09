@@ -13506,6 +13506,14 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
   filter: saturate(0.88) brightness(1.03) sepia(0.05);
 }
 
+.about-bios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  min-width: 0;
+}
+
 .about-bio {
   margin: 0;
   max-width: none;
