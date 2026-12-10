@@ -13949,7 +13949,7 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
 }
 
 .about-bio__mark {
-  color: #f4c8ae;
+  color: var(--nav-glow-hover);
   font-weight: 700;
 }
 
