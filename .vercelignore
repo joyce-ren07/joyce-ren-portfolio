@@ -4,6 +4,7 @@
 .cursor
 uploads
 scripts
+interview-kit
 
 *.mov
 *.heic
