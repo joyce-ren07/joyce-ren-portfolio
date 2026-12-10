@@ -1497,7 +1497,6 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   --nav-glow-core: rgba(255, 190, 120, 0.72);
   --nav-glow-mid: rgba(255, 160, 80, 0.42);
   --nav-glow-soft: rgba(255, 175, 100, 0.22);
-  --nav-glow-hover: #fff0dd;
   --nav-glow-fill: radial-gradient(
     circle at 50% 50%,
     rgba(255, 195, 130, 0.92) 0%,
@@ -1521,11 +1520,6 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .about-page .case-topbar__nav a,
 .about-page .case-topbar__resume {
   color: rgba(74, 57, 49, 0.78);
-}
-
-.about-page .case-topbar__nav a:hover:not(.is-active),
-.about-page .case-topbar__resume:hover {
-  color: #9b6c45;
 }
 
 .about-page .case-topbar__nav a.is-active {
@@ -13410,11 +13404,6 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
 .about-page .case-topbar__nav a,
 .about-page .case-topbar__resume {
   color: var(--text-tertiary-color);
-}
-
-.about-page .case-topbar__nav a:hover:not(.is-active),
-.about-page .case-topbar__resume:hover {
-  color: var(--nav-glow-hover);
 }
 
 .about-page .case-topbar__nav a.is-active {
