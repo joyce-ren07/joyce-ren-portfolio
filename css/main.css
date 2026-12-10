@@ -13950,6 +13950,7 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
 
 .about-bio__mark {
   color: var(--nav-glow-hover);
+  font-weight: 700;
 }
 
 /* Same blur-fade as the home work grid, the first time the greeting, bio, and portrait are on screen. */
