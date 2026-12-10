@@ -13948,6 +13948,10 @@ html.canvas-stack-enter .canvas-page .canvas-gallery__collage.is-stacked.is-sett
   text-align: left;
 }
 
+.about-bio__mark {
+  color: var(--nav-glow-hover);
+}
+
 /* Same blur-fade as the home work grid, the first time the greeting, bio, and portrait are on screen. */
 html.about-reveal .about-greeting,
 html.about-reveal .about-bio,
