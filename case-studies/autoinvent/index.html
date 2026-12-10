@@ -333,6 +333,101 @@
           </div>
         </figure>
 
+        <h3 id="design-system" class="case-subheading case-subheading--large">Design system</h3>
+        <p class="case-body case-body--tertiary">
+          One-off values were scattered across the file, so I pulled them into a small system every screen shares.
+        </p>
+        <figure class="ai-ds">
+          <div class="ai-ds__row">
+            <div class="ai-ds__copy">
+              <h4 class="ai-ds__title">Color</h4>
+            </div>
+            <div class="ai-ds__samples ai-ds__samples--color">
+              <div class="ai-ds__swatches">
+                <div class="ai-ds__swatch">
+                  <span class="ai-ds__swatch-fill ai-ds__swatch-fill--act" aria-hidden="true"></span>
+                  <span class="ai-decision-state-label">you act</span>
+                </div>
+                <div class="ai-ds__swatch">
+                  <span class="ai-ds__swatch-fill ai-ds__swatch-fill--ai" aria-hidden="true"></span>
+                  <span class="ai-decision-state-label">AI</span>
+                </div>
+                <div class="ai-ds__swatch">
+                  <span class="ai-ds__swatch-fill ai-ds__swatch-fill--ink" aria-hidden="true"></span>
+                  <span class="ai-decision-state-label">you confirmed</span>
+                </div>
+              </div>
+              <div class="ai-ds__type">
+                <p class="ai-ds__type-lg">Patent Application</p>
+                <p class="ai-ds__type-md">What does it do?</p>
+                <p class="ai-ds__type-sm">Just answer what you know.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-ds__row">
+            <div class="ai-ds__copy">
+              <h4 class="ai-ds__title">Components</h4>
+            </div>
+            <div class="ai-ds__samples">
+              <span class="ai-ds__btn ai-ds__btn--primary">Check originality →</span>
+              <span class="ai-ds__btn ai-ds__btn--secondary">Save draft</span>
+              <span class="ai-ds__chip">The problem it solves...</span>
+              <span class="ai-ds__chip ai-ds__chip--selected">It helps [users]...</span>
+              <span class="ai-ds__toolbar">
+                <span class="ai-ds__tool ai-ds__tool--explain">✦ Explain</span>
+                <span class="ai-ds__tool">Strengthen</span>
+                <span class="ai-ds__tool-rule" aria-hidden="true"></span>
+                <span class="ai-ds__tool">Ask AI</span>
+              </span>
+              <span class="ai-ds__field">Wearable posture device</span>
+              <span class="ai-ds__badges">
+                <span class="ai-ds__badge ai-ds__badge--strong">Strong</span>
+                <span class="ai-ds__badge ai-ds__badge--work">Needs work</span>
+                <span class="ai-ds__badge ai-ds__badge--missing">Missing</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="ai-ds__row">
+            <div class="ai-ds__copy">
+              <h4 class="ai-ds__title">States</h4>
+            </div>
+            <div class="ai-ds__samples ai-ds__samples--states">
+              <div class="ai-ds__state-line">
+                <span class="ai-ds__btn ai-ds__btn--primary">Check originality →</span>
+                <span class="ai-ds__proposed">
+                  <span class="ai-ds__sr">Proposed</span>
+                  <span class="ai-ds__btn ai-ds__btn--primary">
+                    <span class="ai-ds__spinner" aria-hidden="true"></span>
+                    Checking…
+                  </span>
+                </span>
+                <span class="ai-ds__proposed">
+                  <span class="ai-ds__sr">Proposed</span>
+                  <span class="ai-ds__error">
+                    <span class="ai-ds__error-dot" aria-hidden="true"></span>
+                    <span class="ai-ds__error-title">Check didn't finish</span>
+                    <span class="ai-ds__error-mark" aria-hidden="true">✓</span>
+                    <span class="ai-ds__error-saved">Your answers are saved</span>
+                  </span>
+                </span>
+              </div>
+              <div class="ai-ds__state-line">
+                <span class="ai-ds__proposed ai-ds__chain">
+                  <span class="ai-ds__sr">Proposed</span>
+                  <span class="ai-ds__prov ai-ds__prov--ai">✦ AI suggested</span>
+                  <span class="ai-ds__chain-arrow" aria-hidden="true">→</span>
+                  <span class="ai-ds__prov ai-ds__prov--edit">Keep · Edit · Remove</span>
+                  <span class="ai-ds__chain-arrow" aria-hidden="true">→</span>
+                  <span class="ai-ds__prov ai-ds__prov--you">✓ Confirmed by you</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </figure>
+
         <h3 class="case-subheading case-subheading--large">Decision 1: Restructuring around user progress</h3>
         <p class="case-body case-body--tertiary">
           Users’ work was split across Dashboard and My Ideas, making it unclear where something
