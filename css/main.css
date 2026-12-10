@@ -7416,30 +7416,32 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 }
 
 .ai-ds__error {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 8px;
+  row-gap: 2px;
+  align-items: center;
+  justify-items: center;
   min-width: 0;
 }
 
 .ai-ds__error-dot {
   width: 8px;
   height: 8px;
-  margin-top: 4px;
   border-radius: 50%;
   background: #b2463a;
-  flex-shrink: 0;
 }
 
-.ai-ds__error-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+.ai-ds__error-mark {
+  color: #1d7f5a;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .ai-ds__error-title,
 .ai-ds__error-saved {
+  justify-self: start;
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.35;
