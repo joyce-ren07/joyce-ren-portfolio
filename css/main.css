@@ -4414,6 +4414,14 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   color: #A89E9D;
 }
 
+.case-study-page--uber .case-pullquote {
+  font-weight: 500;
+}
+
+.case-study-page--uber .case-pullquote strong {
+  font-weight: 600;
+}
+
 .case-placeholder {
   margin-top: 2rem;
   aspect-ratio: 16 / 9;
