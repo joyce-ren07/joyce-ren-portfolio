@@ -6983,123 +6983,85 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   }
 }
 
-/* AutoInvent — design principles tension dials */
-.dp-dials {
+/* AutoInvent — design principles as tradeoff cards */
+.dp-principles {
   --dp-accent: var(--ai-accent, #f0774c);
   --dp-text: #191919;
   --dp-muted: #606060;
   --dp-surface: #faf9f7;
-  --dp-track: #e2e0dc;
-  --dp-line: #efede9;
+  --dp-line: #e8e6e2;
   width: 100%;
-  max-width: 1200px;
-  margin: 40px auto;
-  box-sizing: border-box;
-  padding: clamp(32px, 3.2vw, 52px);
-  background: var(--dp-surface);
-  border: 1px solid var(--dp-line);
-  border-radius: 20px;
-  color: var(--dp-text);
-  font-family: var(--ai-font);
+  max-width: 100%;
+  margin: 40px 0 0;
+  padding: 0;
+  container-type: inline-size;
+  font-family: var(--ai-font, var(--font-sans));
   -webkit-font-smoothing: antialiased;
 }
 
-.dp-dials__grid {
+.dp-principles__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 64px);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.dp-dial {
+.dp-principle {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: flex-start;
   min-width: 0;
+  margin: 0;
+  padding: 28px 24px 26px;
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-line);
+  border-radius: 14px;
+  color: var(--dp-text);
 }
 
-.dp-dial--divided {
-  border-left: 1px solid #e6e4e0;
-  padding-left: clamp(24px, 2.6vw, 40px);
+.dp-principle__num {
+  display: block;
+  margin: 0 0 14px;
+  font-size: var(--case-tertiary-size, 16px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--dp-accent);
 }
 
-.dp-dial__control {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+.dp-principle__title {
+  margin: 0 0 8px;
+  font-size: var(--case-tertiary-size, 16px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--dp-text);
 }
 
-.dp-dial__labels {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
-}
-
-.dp-dial__pole-from {
+.dp-principle__trade {
+  margin: 0;
+  font-size: var(--case-tertiary-size, 16px);
+  font-weight: 500;
+  line-height: 1.35;
   color: var(--dp-muted);
 }
 
-.dp-dial__pole-to {
+.dp-principle__pref {
   color: var(--dp-accent);
   font-weight: 500;
 }
 
-.dp-dial__track {
-  position: relative;
-  height: 6px;
-  background: var(--dp-track);
-  border-radius: 3px;
-}
-
-.dp-dial__fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--dp-pos, 80%);
-  background: var(--dp-accent);
-  border-radius: 1000px;
-}
-
-.dp-dial__knob {
-  position: absolute;
-  top: -3px;
-  left: var(--dp-pos, 80%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--dp-accent);
-  margin-left: -6px;
-  box-sizing: border-box;
-}
-
-.dp-dial__title {
-  font-size: 17px;
+.dp-principle__sep,
+.dp-principle__alt {
+  color: var(--dp-muted);
   font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  text-wrap: pretty;
 }
 
-.dp-dial__num {
-  color: var(--dp-accent);
-}
-
-@media (max-width: 860px) {
-  .dp-dials {
-    padding: 32px 24px;
-  }
-
-  .dp-dials__grid {
+@container (max-width: 52rem) {
+  .dp-principles__list {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .dp-dial--divided {
-    border-top: 1px solid #e6e4e0;
-    border-left: 0;
-    padding-top: 24px;
-    padding-left: 0;
+    gap: 12px;
   }
 }
 
@@ -14650,8 +14612,8 @@ html.is-nav-open {
     margin-bottom: 2.5rem;
   }
 
-  .dp-dials {
-    padding: 1.25rem 1rem;
+  .dp-principle {
+    padding: 22px 20px 20px;
   }
 
   .ps-structure__pipeline {
