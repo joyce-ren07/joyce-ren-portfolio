@@ -4015,11 +4015,17 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 
 /*
   Desktop dial: a quiet column of ticks. Hover or keyboard focus opens
-  a panel with the section names. Touch and narrow layouts keep the
-  text links, since a hover dial has no equivalent there.
+  a liquid-glass panel with the section names, using the same material
+  as the case topbar. Touch and narrow layouts keep the text links,
+  since a hover dial has no equivalent there.
 */
 @media (min-width: 1151px) and (hover: hover) and (pointer: fine) {
   .case-sidebar {
+    --sidebar-glass-blur: 20px;
+    --sidebar-glass-saturate: 100%;
+    --sidebar-glass-bg: rgba(255, 255, 255, 0.14);
+    --sidebar-glass-border: rgba(255, 255, 255, 0.3);
+    --sidebar-glass-edge: rgba(0, 0, 0, 0.035);
     z-index: 190;
     gap: 0.05rem;
     align-items: stretch;
@@ -4028,24 +4034,60 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
     border: 1px solid transparent;
     border-radius: 1rem;
     box-shadow: 0 12px 32px rgba(40, 32, 28, 0);
+    backdrop-filter: blur(0px) saturate(var(--sidebar-glass-saturate));
+    -webkit-backdrop-filter: blur(0px) saturate(var(--sidebar-glass-saturate));
+    isolation: isolate;
     transition:
-      background-color 0.22s ease,
+      background 0.22s ease,
       border-color 0.22s ease,
       box-shadow 0.22s ease,
+      backdrop-filter 0.22s ease,
+      -webkit-backdrop-filter 0.22s ease,
       padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0.14s;
+  }
+
+  .case-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%),
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 55%);
+    transition: opacity 0.22s ease;
     transition-delay: 0.14s;
   }
 
   .case-sidebar:hover,
   .case-sidebar:has(.case-sidebar__link:focus-visible) {
-    background: #fff;
-    border-color: var(--color-border);
-    box-shadow: 0 12px 32px rgba(40, 32, 28, 0.08);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%),
+      var(--sidebar-glass-bg);
+    border-color: var(--sidebar-glass-border);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      0 1px 0 var(--sidebar-glass-edge),
+      0 12px 32px rgba(40, 32, 28, 0.08);
+    backdrop-filter: blur(var(--sidebar-glass-blur)) saturate(var(--sidebar-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--sidebar-glass-blur)) saturate(var(--sidebar-glass-saturate));
     padding: 0.55rem 0.5rem 0.55rem 0.45rem;
     transition-delay: 0s;
   }
 
+  .case-sidebar:hover::before,
+  .case-sidebar:has(.case-sidebar__link:focus-visible)::before {
+    opacity: 0.65;
+    transition-delay: 0s;
+  }
+
   .case-sidebar__link {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1.375rem minmax(0, 0fr);
     column-gap: 0;
@@ -4073,12 +4115,12 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 
   .case-sidebar:hover .case-sidebar__link:hover,
   .case-sidebar:has(.case-sidebar__link:focus-visible) .case-sidebar__link:focus-visible {
-    background: #f6f1ee;
+    background: rgba(246, 241, 238, 0.55);
   }
 
   .case-sidebar:hover .case-sidebar__link.is-active,
   .case-sidebar:has(.case-sidebar__link:focus-visible) .case-sidebar__link.is-active {
-    background: #f3eeea;
+    background: rgba(243, 238, 234, 0.72);
   }
 
   .case-sidebar__tick {
@@ -4122,10 +4164,24 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 
   @media (prefers-reduced-motion: reduce) {
     .case-sidebar,
+    .case-sidebar::before,
     .case-sidebar__link,
     .case-sidebar__tick,
     .case-sidebar__label {
       transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .case-sidebar:hover,
+    .case-sidebar:has(.case-sidebar__link:focus-visible) {
+      background: color-mix(in srgb, var(--case-bg, #fff) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .case-sidebar::before {
+      display: none;
     }
   }
 }
