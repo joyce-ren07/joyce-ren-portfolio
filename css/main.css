@@ -4008,6 +4008,125 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   font-weight: 600;
 }
 
+/* Tick marks stay hidden unless the desktop dial treatment is active. */
+.case-sidebar__tick {
+  display: none;
+}
+
+/*
+  Desktop dial: a quiet column of ticks. Hover or keyboard focus opens
+  a panel with the section names. Touch and narrow layouts keep the
+  text links, since a hover dial has no equivalent there.
+*/
+@media (min-width: 1151px) and (hover: hover) and (pointer: fine) {
+  .case-sidebar {
+    z-index: 190;
+    gap: 0.15rem;
+    align-items: stretch;
+    padding: 0.45rem 0.55rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px rgba(40, 32, 28, 0);
+    transition:
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease,
+      padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0.14s;
+  }
+
+  .case-sidebar:hover,
+  .case-sidebar:has(.case-sidebar__link:focus-visible) {
+    background: #fff;
+    border-color: var(--color-border);
+    box-shadow: 0 12px 32px rgba(40, 32, 28, 0.08);
+    padding: 0.55rem 0.5rem 0.55rem 0.45rem;
+    transition-delay: 0s;
+  }
+
+  .case-sidebar__link {
+    display: grid;
+    grid-template-columns: 1.375rem minmax(0, 0fr);
+    column-gap: 0;
+    align-items: center;
+    min-height: 1.65rem;
+    padding: 0.28rem 0.2rem;
+    border-radius: 0.65rem;
+    line-height: 1.35;
+    transition:
+      grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      column-gap 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      color 0.2s ease,
+      padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0.14s;
+  }
+
+  .case-sidebar:hover .case-sidebar__link,
+  .case-sidebar:has(.case-sidebar__link:focus-visible) .case-sidebar__link {
+    grid-template-columns: 1.375rem minmax(0, 1fr);
+    column-gap: 0.7rem;
+    padding: 0.38rem 0.55rem 0.38rem 0.4rem;
+    transition-delay: 0s;
+  }
+
+  .case-sidebar:hover .case-sidebar__link:hover,
+  .case-sidebar:has(.case-sidebar__link:focus-visible) .case-sidebar__link:focus-visible {
+    background: #f6f1ee;
+  }
+
+  .case-sidebar:hover .case-sidebar__link.is-active,
+  .case-sidebar:has(.case-sidebar__link:focus-visible) .case-sidebar__link.is-active {
+    background: #f3eeea;
+  }
+
+  .case-sidebar__tick {
+    display: block;
+    width: 0.625rem;
+    height: 2px;
+    justify-self: start;
+    border-radius: 999px;
+    background: rgba(168, 158, 157, 0.55);
+    transition:
+      width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease;
+  }
+
+  .case-sidebar__link.is-active .case-sidebar__tick {
+    width: 1.375rem;
+    background: var(--text-tertiary-color);
+  }
+
+  .case-sidebar:hover .case-sidebar__link:hover:not(.is-active) .case-sidebar__tick {
+    width: 1rem;
+    background: var(--nav-glow-hover);
+  }
+
+  .case-sidebar__label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.14s ease;
+  }
+
+  .case-sidebar:hover .case-sidebar__label,
+  .case-sidebar:has(.case-sidebar__link:focus-visible) .case-sidebar__label {
+    opacity: 1;
+    transition: opacity 0.2s ease 0.05s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-sidebar,
+    .case-sidebar__link,
+    .case-sidebar__tick,
+    .case-sidebar__label {
+      transition: none;
+    }
+  }
+}
+
 .case-content {
   grid-column: 2;
   min-width: 0;
@@ -11550,6 +11669,10 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
 .case-study-page--current .case-sidebar__link.is-active {
   color: var(--md-sys-color-primary);
   font-weight: 500;
+}
+
+.case-study-page--current .case-sidebar__link.is-active .case-sidebar__tick {
+  background: var(--md-sys-color-primary);
 }
 
 .case-study-page--current .case-emphasis {
