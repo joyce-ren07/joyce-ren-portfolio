@@ -889,7 +889,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   background: var(--color-surface);
   border: 1px solid #efede8;
   border-radius: var(--work-card-radius);
-  transition: border-color 0.32s ease, transform 0.32s ease, box-shadow 0.32s ease, filter 0.45s ease;
+  transition: border-color 0.32s ease, transform 0.32s ease, box-shadow 0.32s ease;
 }
 
 .work-card.edge-glow .edge-glow__ring {
@@ -934,12 +934,7 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.045);
 }
 
-/* Hovering one case study softens the others so the active card stays sharp. */
 @media (hover: hover) and (pointer: fine) {
-  .work-grid:has(> li:hover, > li:focus-within) > li:not(:hover):not(:focus-within) .work-card {
-    filter: blur(3px);
-  }
-
   .work-grid > li:hover,
   .work-grid > li:focus-within {
     position: relative;
@@ -980,11 +975,6 @@ html.landing-reveal.is-landed .portfolio-page > .case-topbar {
   .work-card:hover,
   .work-card:focus-within {
     transform: none;
-  }
-
-  .work-grid:has(> li:hover, > li:focus-within) > li:not(:hover):not(:focus-within) .work-card {
-    filter: none;
-    transition: none;
   }
 
   .work-card__caption {
